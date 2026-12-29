@@ -95,7 +95,7 @@ export const customerFields: { [key: string]: customerField } = {
         dependsOn: 'needsDelivery',
     },
     province: {
-        id: 'provinceState',
+        id: 'province',
         display: 'Province / State',
         required: true,
         inputType: 'text',
@@ -110,7 +110,16 @@ export const customerFields: { [key: string]: customerField } = {
     },
 }
 
+const deliveryFields = [
+    ["streetAddress", "Street address is required for delivery"],
+    ["city", "City is required for delivery"],
+    ["province", "Province or state is required for delivery"],
+    ["postalZipCode", "Postal or zip code is required for delivery"],
+] as const;
+
 // 🔹 Define Schema with Zod
+// Each field's id in customerFields is the name the form saves it under, so it must
+// match a key here: the schema silently drops any name it doesn't know.
 export const formSchema = z.object({
     firstName: z.string().min(1, "First name is required"),
     lastName: z.string().min(1, "Last name is required"),
@@ -122,6 +131,14 @@ export const formSchema = z.object({
     city: z.string().optional(),
     province: z.string().optional(),
     postalZipCode: z.string().optional(),
+}).superRefine((data, ctx) => {
+    // Address fields are only shown, and only needed, for delivery orders
+    if (!data.needsDelivery) return;
+    for (const [field, message] of deliveryFields) {
+        if (!data[field]?.trim()) {
+            ctx.addIssue({ code: z.ZodIssueCode.custom, path: [field], message });
+        }
+    }
 });
 
 // 🔹 Infer Type from Schema
