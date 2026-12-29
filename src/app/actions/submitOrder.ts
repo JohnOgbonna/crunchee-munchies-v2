@@ -3,7 +3,7 @@
 import { generateOrderId } from "./functions";
 import { saveOrderToDatabase } from "./saveOrderToDatabase";
 import { sendOrderEmail } from "./sendOrderEmail";
-import { FormDataType } from "../data/customerFields";
+import { FormDataType, formSchema } from "../data/customerFields";
 import { sendOrder } from "../typesAndInterfaces/orderTypes";
 
 export async function submitOrder(customer: FormDataType, order: sendOrder) {
@@ -16,14 +16,20 @@ export async function submitOrder(customer: FormDataType, order: sendOrder) {
             throw new Error("Order must contain at least one variation.");
         }
 
+        // The browser's checks can be skipped, so check the details again here
+        const checkedCustomer = formSchema.safeParse(customer);
+        if (!checkedCustomer.success) {
+            throw new Error(checkedCustomer.error.issues[0].message);
+        }
+
         // 🔹 Generate Order ID first
         const orderId = generateOrderId();
 
         // 🔹 Save order to database (pass generated orderId)
-        await saveOrderToDatabase(orderId, customer, order);
+        await saveOrderToDatabase(orderId, checkedCustomer.data, order);
 
         // 🔹 Send order email (ensure email also references orderId)
-       await sendOrderEmail(orderId, customer, order);
+       await sendOrderEmail(orderId, checkedCustomer.data, order);
 
         return { orderId};
     } catch (error) {
