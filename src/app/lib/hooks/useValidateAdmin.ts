@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { validateCognitoToken } from '../auth/validateCognitoToken';
+import { clearAdminSession, hasAdminSession } from '../auth/adminSession';
 
 export function useValidateAdmin() {
   const [isAdmin, setIsAdmin] = useState(false);
@@ -9,11 +9,8 @@ export function useValidateAdmin() {
   const router = useRouter();
 
   useEffect(() => {
-    const token =
-      localStorage.getItem('cognitoToken') || sessionStorage.getItem('cognitoToken');
-
-    if (!token || !validateCognitoToken(token)) {
-      localStorage.removeItem('cognitoToken');
+    if (!hasAdminSession()) {
+      clearAdminSession();
       setValidationFailed(true);
       router.push('/admin');
     } else {

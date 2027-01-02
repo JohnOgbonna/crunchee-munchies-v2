@@ -130,7 +130,7 @@ const OrderDetailView = ({ orderId, email, isAdmin = false }: OrderDetailViewPro
                         <select
                             value={orderData.order.status as string}
                             onChange={(e) => onStatusChange(e.target.value)}
-                            className="ml-2 p-1 border rounded"
+                            className="ml-2 p-1 border rounded bg-paper"
                         >
                             {
                                 Object.entries(orderStatuses).map(([key, value]) => (

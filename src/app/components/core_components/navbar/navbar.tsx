@@ -38,7 +38,9 @@ function NavbarComponent({ pathname }: { pathname: string }) {
         [items]
     );
 
-    const links = Object.entries(isAdminPath ? adminNavSections : navSections).map(([key, label]) => ({
+    // The login page has nowhere to go until someone signs in
+    const sections: Record<string, string> = pathname === "/admin" ? {} : isAdminPath ? adminNavSections : navSections;
+    const links = Object.entries(sections).map(([key, label]) => ({
         href: isAdminPath ? `/admin/${key}` : `/${key}`,
         label,
         products: key === "shop" ? products : [],
@@ -78,14 +80,14 @@ function NavbarComponent({ pathname }: { pathname: string }) {
                     </Link>
                     <div className="flex items-center md:gap-1 lg:gap-3 -mr-2 lg:mr-0">
                         <DesktopLinks links={links} pathname={pathname} />
-                        {!isAdminPath && <ThemeToggle />}
+                        <ThemeToggle />
                         {!isAdminPath && (
                             <ShoppingCart onClick={() => {
                                 closeMenu();
                                 setIsCartOpen(true);
                             }} />
                         )}
-                        <HamburgerMenu ref={menuButtonRef} isOpen={isOpen} menuId={MENU_ID} onClick={() => setIsOpen(!isOpen)} />
+                        {links.length > 0 && <HamburgerMenu ref={menuButtonRef} isOpen={isOpen} menuId={MENU_ID} onClick={() => setIsOpen(!isOpen)} />}
                     </div>
                 </div>
             </nav>

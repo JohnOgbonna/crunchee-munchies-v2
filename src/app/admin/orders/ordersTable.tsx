@@ -53,7 +53,7 @@ const OrderTable: React.FC<OrderTableProps> = ({
   ) as TableInstanceWithPagination<OrderType>;
 
   return (
-    <div className="bg-[#fff9f2] text-slate-800 md:p-4">
+    <div className="bg-[#fff9f2] dark:bg-sand text-ink md:p-4">
       {loading ? (
         <p>Loading orders...</p>
       ) : (
@@ -63,7 +63,7 @@ const OrderTable: React.FC<OrderTableProps> = ({
               {...getTableProps()}
               className="w-full table-auto border-collapse min-w-[600px]"
             >
-              <thead className="bg-slate-100">
+              <thead className="bg-slate-100 dark:bg-peach">
                 {headerGroups.map((headerGroup) => {
                   const { key, ...rest } = headerGroup.getHeaderGroupProps(); // Extract "key"
                   return (
@@ -75,7 +75,7 @@ const OrderTable: React.FC<OrderTableProps> = ({
                           <th
                             key={columnKey} // Pass "key" explicitly
                             {...columnRest} // Spread remaining props
-                            className="px-4 py-3 border-b text-left md:text-sm font-medium text-slate-700 whitespace-nowrap cursor-pointer"
+                            className="px-4 py-3 border-b text-left md:text-sm font-medium text-copy whitespace-nowrap cursor-pointer"
                           >
                             <div className="flex items-center gap-1">
                               {column.render('Header')}
@@ -108,7 +108,7 @@ const OrderTable: React.FC<OrderTableProps> = ({
                   prepareRow(row);
                   const { key, ...rest } = row.getRowProps(); // Extract "key"
                   return (
-                    <tr key={key} {...rest} className="hover:bg-slate-50 transition"> {/* Pass "key" explicitly */}
+                    <tr key={key} {...rest} className="hover:bg-slate-50 dark:hover:bg-ink/5 transition"> {/* Pass "key" explicitly */}
                       {row.cells.map((cell) => {
                         const { key: cellKey, ...cellRest } = cell.getCellProps(); // Extract "key"
                         return (
@@ -134,14 +134,14 @@ const OrderTable: React.FC<OrderTableProps> = ({
               <button
                 onClick={() => previousPage()}
                 disabled={!canPreviousPage}
-                className="px-4 py-2 bg-primary text-white rounded-md disabled:opacity-50"
+                className="px-4 py-2 bg-action text-paper rounded-md disabled:opacity-50"
               >
                 Previous
               </button>
               <button
                 onClick={() => nextPage()}
                 disabled={!canNextPage}
-                className="px-4 py-2 bg-primary text-white rounded-md disabled:opacity-50"
+                className="px-4 py-2 bg-action text-paper rounded-md disabled:opacity-50"
               >
                 Next
               </button>
@@ -160,7 +160,7 @@ const OrderTable: React.FC<OrderTableProps> = ({
                 setTablePageSize(size);
                 setPageSize(size);
               }}
-              className="px-3 py-2 border border-slate-300 rounded-md text-sm text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary bg-white"
+              className="px-3 py-2 border border-slate-300 dark:border-ink/20 rounded-md text-sm text-copy shadow-sm focus:outline-none focus:ring-2 focus:ring-action focus:border-action bg-paper"
             >
               {[1, 2, 3, 4].map((size) => (
                 <option key={size} value={size}>

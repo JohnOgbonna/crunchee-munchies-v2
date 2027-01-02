@@ -79,10 +79,10 @@ const AdminItemCard = ({ item }: AdminItemCardProps) => {
     };
 
     return (
-        <div key={item.id} className="border rounded-xl bg-white shadow-sm p-4">
+        <div key={item.id} className="border rounded-xl bg-white dark:bg-sand shadow-sm p-4">
             <Toaster richColors={true} position='top-center' />
             <div className="flex flex-col md:flex-row md:items-stretch gap-4">
-                <div className={`w-full md:w-40 flex items-center justify-center bg-gray-100 rounded-md overflow-hidden py-2 md:py-4 px-2 ${isExpanded ? 'md:w-auto' : ''}`}>
+                <div className={`w-full md:w-40 flex items-center justify-center bg-gray-100 dark:bg-peach rounded-md overflow-hidden py-2 md:py-4 px-2 ${isExpanded ? 'md:w-auto' : ''}`}>
                     <AdminItemImageEditor
                         currentImageUrl={item.heroImage}
                         itemId={item.id}
@@ -110,9 +110,9 @@ const AdminItemCard = ({ item }: AdminItemCardProps) => {
                                             value={title}
                                             onChange={(e) => setTitle(e.target.value)}
                                             maxLength={MAX_TITLE_LENGTH}
-                                            className="text-xl font-semibold text-slate-800 border border-slate-300 rounded w-full px-2 py-1"
+                                            className="text-xl font-semibold text-ink border border-slate-300 dark:border-ink/20 rounded w-full px-2 py-1 bg-paper"
                                         />
-                                        <p className="text-xs text-red-500">
+                                        <p className="text-xs text-red-500 dark:text-danger">
                                             {title.length}/{MAX_TITLE_LENGTH} characters
                                         </p>
                                     </div>
@@ -122,25 +122,25 @@ const AdminItemCard = ({ item }: AdminItemCardProps) => {
                                             onChange={(e) => setDescription(e.target.value)}
                                             maxLength={MAX_DESC_LENGTH}
                                             rows={3}
-                                            className="text-sm text-slate-700 border border-slate-300 rounded w-full px-2 py-1"
+                                            className="text-sm text-copy border border-slate-300 dark:border-ink/20 rounded w-full px-2 py-1 bg-paper"
                                         />
-                                        <p className="text-xs text-red-500">
+                                        <p className="text-xs text-red-500 dark:text-danger">
                                             {description.length}/{MAX_DESC_LENGTH} characters
                                         </p>
                                     </div>
                                 </>
                             ) : (
                                 <>
-                                    <h2 className="text-xl font-semibold text-slate-700">{item.name}</h2>
-                                    <p className="text-sm text-slate-700">{item.description}</p>
+                                    <h2 className="text-xl font-semibold text-copy">{item.name}</h2>
+                                    <p className="text-sm text-copy">{item.description}</p>
                                 </>
                             )}
-                            <p className="text-xs text-slate-500">Type: {item.type}</p>
+                            <p className="text-xs text-slate-500 dark:text-copy">Type: {item.type}</p>
                         </div>
 
                         <div className={!isEditing ? "text-right flex flex-col justify-center gap-2" : "text-right flex flex-row justify-center w-full gap-4 max-w-[450px] md:max-w-[600px]"}>
                             <button
-                                className={`text-sm font-bold px-2 py-1 rounded text-white ${isEditing ? 'bg-green-600' : 'bg-blue-600'}`}
+                                className={`text-sm font-bold px-2 py-1 rounded text-white ${isEditing ? 'bg-green-600 dark:bg-green-700' : 'bg-blue-600'}`}
                                 onClick={handleClickEdit}
                             >
                                 {isEditing ? 'Done Editing' : 'Edit Item'}
@@ -148,7 +148,7 @@ const AdminItemCard = ({ item }: AdminItemCardProps) => {
                             {
                                 isEditing && (
                                     <button
-                                        className="text-sm bg-orange-600 text-white font-bold px-2 py-1 rounded"
+                                        className="text-sm bg-orange-600 dark:bg-orange-700 text-white font-bold px-2 py-1 rounded"
                                         onClick={cancelEdit}
                                     >
                                         {"Cancel Edit"}
@@ -156,7 +156,7 @@ const AdminItemCard = ({ item }: AdminItemCardProps) => {
                                 )
                             }
                             <button
-                                className="text-sm bg-orange-600 text-white font-bold px-2 py-1 rounded"
+                                className="text-sm bg-orange-600 dark:bg-orange-700 text-white font-bold px-2 py-1 rounded"
                                 onClick={() => setIsExpanded(!isExpanded)}
                             >
                                 {isExpanded ? 'Hide Variants' : 'Show Variants'}
@@ -192,11 +192,11 @@ const AdminItemCard = ({ item }: AdminItemCardProps) => {
             {/* Delete confirmation modal */}
             {showDeleteConfirmation && (
                 <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
-                    <div className="bg-white p-6 rounded-xl shadow-lg text-center">
+                    <div className="bg-white dark:bg-sand p-6 rounded-xl shadow-lg text-center">
                         <p className="text-xl mb-4">Are you sure you want to delete this item?</p>
                         <div className="flex justify-center gap-4">
                             <button
-                                className="bg-green-600 text-white font-bold px-4 py-2 rounded"
+                                className="bg-green-600 dark:bg-green-700 text-white font-bold px-4 py-2 rounded"
                                 onClick={handleDelete}
                             >
                                 Yes, Delete

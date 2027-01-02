@@ -2,17 +2,17 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { signOut } from '@/app/lib/cognitoAuth';
+import { clearAdminSession } from '@/app/lib/auth/adminSession';
 
 export default function SignOutButton() {
   const router = useRouter();
   return (
     <button
       onClick={() => {
-        signOut();
+        clearAdminSession();
         router.push('/admin');
       }}
-      className="mt-4 text-sm text-red-600 underline"
+      className="mt-4 text-sm text-red-600 dark:text-danger underline"
     >
       Sign Out
     </button>

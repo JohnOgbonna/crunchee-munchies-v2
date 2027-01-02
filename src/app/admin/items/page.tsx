@@ -26,7 +26,7 @@ export default function AdminItemsPage() {
 
     return (
         <div className="p-2">
-            <h1 className="text-3xl font-bold mb-6 text-primary">Manage Items</h1>
+            <h1 className="text-3xl font-bold mb-6 text-ink">Manage Items</h1>
             <div className="space-y-6">
                 {Object.values(items)
                     .sort((a, b) => (a.listOrder || 0) - (b.listOrder || 0))

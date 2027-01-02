@@ -47,7 +47,7 @@ const VariantEditor = ({ variant, onChange, onSave, onCancel, onDelete }: Props)
                             <select
                                 // Redrawn once the flavors load, so the current one is picked
                                 key={Object.keys(flavors).length}
-                                className="border rounded px-2 py-1 w-full text-sm"
+                                className="border rounded px-2 py-1 w-full text-sm bg-paper"
                                 defaultValue={variant.flavor?.id ?? ''}
                                 onChange={(e) => onChange(variant.id, 'flavor', flavors[e.target.value])}
                             >
@@ -56,7 +56,7 @@ const VariantEditor = ({ variant, onChange, onSave, onCancel, onDelete }: Props)
                                     <option key={id} value={id}>{name}</option>
                                 ))}
                             </select>
-                            <span className="block text-[10px] text-gray-500 mt-1">{config.label}</span>
+                            <span className="block text-[10px] text-gray-500 dark:text-copy mt-1">{config.label}</span>
                         </label>
                     );
                 }
@@ -67,7 +67,7 @@ const VariantEditor = ({ variant, onChange, onSave, onCancel, onDelete }: Props)
                 const commonProps = {
                     key,
                     placeholder,
-                    className: 'border rounded px-2 py-1 w-full text-sm',
+                    className: 'border rounded px-2 py-1 w-full text-sm bg-paper',
                     onChange: handleChange(field),
                 };
 
@@ -96,7 +96,7 @@ const VariantEditor = ({ variant, onChange, onSave, onCancel, onDelete }: Props)
                             />
                         )}
                         {config.type !== 'checkbox' && (
-                            <p className="text-[10px] text-gray-500 mt-1">{label}</p>
+                            <p className="text-[10px] text-gray-500 dark:text-copy mt-1">{label}</p>
                         )}
                     </div>
                 );
@@ -110,7 +110,7 @@ const VariantEditor = ({ variant, onChange, onSave, onCancel, onDelete }: Props)
                     Save
                 </button>
                 <button
-                    className="text-xs text-slate-600 hover:underline"
+                    className="text-xs text-copy hover:underline"
                     onClick={() => onCancel(variant.id)}
                 >
                     Cancel

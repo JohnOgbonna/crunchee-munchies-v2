@@ -5,8 +5,9 @@ import { FormDataType } from "../data/customerFields";
 import { sendOrder } from "../typesAndInterfaces/orderTypes";
 
 const supabaseUrl = process.env.SUPABASE_URL as string;
-const supabaseAnonKey = process.env.SUPABASE_ANON_KEY as string;
-const supabase = createClient(supabaseUrl, supabaseAnonKey);
+// The public key isn't allowed to add orders, so this uses the private one (server only)
+const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY as string;
+const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
 export async function saveOrderToDatabase(orderId: string, customer: FormDataType, order: sendOrder) {
     try {
@@ -31,7 +32,8 @@ export async function saveOrderToDatabase(orderId: string, customer: FormDataTyp
         if (orderError) throw orderError;
 
         // Insert order items into `order_items` table
-        const orderItems = Object.values(order.variations).map((variant) => ({
+        const orderItems = Object.values(order.variations).map((variant, index) => ({
+            id: `${orderId}-${index + 1}`, // The database needs an ID for each order item
             order_id: orderId, // Use the passed orderId
             variant_id: variant.id,
             quantity: variant.quantity,

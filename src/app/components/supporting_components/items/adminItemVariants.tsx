@@ -31,7 +31,7 @@ const AdminItemVariants = ({ variants }: AdminItemVariantsProps) => {
   );
 
   if (!variantList || variantList.length === 0) {
-    return <p className="text-sm text-slate-500 italic">No variants available.</p>;
+    return <p className="text-sm text-slate-500 dark:text-copy italic">No variants available.</p>;
   }
 
   const toggleEdit = (id: string) => {
@@ -125,7 +125,7 @@ const AdminItemVariants = ({ variants }: AdminItemVariantsProps) => {
         return (
           <div
             key={variant.id}
-            className="border rounded-md p-3 bg-slate-50 w-full md:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.66rem)]"
+            className="border rounded-md p-3 bg-slate-50 dark:bg-peach w-full md:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.66rem)]"
           >
             <div className="flex gap-3">
               <div className="w-20 h-20 relative rounded overflow-hidden">
@@ -138,7 +138,7 @@ const AdminItemVariants = ({ variants }: AdminItemVariantsProps) => {
                     className="rounded"
                   />
                 ) : (
-                  <div className="bg-gray-100 w-full h-full flex items-center justify-center text-xs text-slate-400">
+                  <div className="bg-gray-100 dark:bg-sand w-full h-full flex items-center justify-center text-xs text-slate-400">
                     No Image
                   </div>
                 )}
@@ -155,9 +155,9 @@ const AdminItemVariants = ({ variants }: AdminItemVariantsProps) => {
                   />
                 ) : (
                   <>
-                    <h3 className="text-base font-medium text-slate-700">{getVariantName(variant)}</h3>
-                    <p className="text-sm text-slate-600">{variant.description}</p>
-                    <p className="text-sm text-slate-700 font-semibold">
+                    <h3 className="text-base font-medium text-copy">{getVariantName(variant)}</h3>
+                    <p className="text-sm text-copy">{variant.description}</p>
+                    <p className="text-sm text-copy font-semibold">
                       ${variant.price.toFixed(2)}
                       {variant.pickupOnly && (
                         <span className="ml-2 text-xs bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded">
@@ -171,7 +171,7 @@ const AdminItemVariants = ({ variants }: AdminItemVariantsProps) => {
                       )}
                     </p>
                     <button
-                      className="text-xs text-blue-600 hover:underline mt-1"
+                      className="text-xs text-blue-600 dark:text-toast hover:underline mt-1"
                       onClick={() => toggleEdit(variant.id)}
                     >
                       Edit Variant
@@ -181,7 +181,7 @@ const AdminItemVariants = ({ variants }: AdminItemVariantsProps) => {
                       disabled={variant.allowDelete === false}
                       onClick={() => handleDelete(variant.id)}
                       className={`text-xs mt-1 px-2 py-1 rounded ${
-                        variant.allowDelete === false ? 'text-gray-400 cursor-not-allowed' : 'text-red-600 hover:underline'
+                        variant.allowDelete === false ? 'text-gray-400 cursor-not-allowed' : 'text-red-600 dark:text-danger hover:underline'
                       }`}
                     >
                       Delete

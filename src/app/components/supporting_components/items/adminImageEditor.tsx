@@ -90,7 +90,7 @@ const AdminItemImageEditor = ({
 
       {isEditing && (
         <label
-          className={`text-sm font-semibold text-blue-600 cursor-pointer underline ${isUploading ? 'pointer-events-none opacity-50' : ''
+          className={`text-sm font-semibold text-blue-600 dark:text-toast cursor-pointer underline ${isUploading ? 'pointer-events-none opacity-50' : ''
             }`}
           aria-busy={isUploading}
         >

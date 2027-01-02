@@ -4,8 +4,8 @@ import type { Config } from "tailwindcss";
 const themed = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
 
 const config: Config = {
-  // Keep this selector the same as the one for the dark colors in globals.css
-  darkMode: ["variant", "html.dark:not(:has([data-light-only])) &"],
+  // The "dark" class is set on the page by lib/theme.ts
+  darkMode: "selector",
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",

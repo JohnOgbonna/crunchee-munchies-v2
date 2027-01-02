@@ -28,8 +28,7 @@
   color-scheme: light;
 }
 
-/* The admin pages are marked data-light-only and stay light */
-html.dark:not(:has([data-light-only])) {
+html.dark {
   --background: 20 28 42;
   --foreground: 240 232 218;
   --sand: 31 42 60;

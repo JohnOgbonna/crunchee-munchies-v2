@@ -17,7 +17,7 @@ export const getOrderColumns = (router: ReturnType<typeof useRouter>): Column<Or
     disableSortBy: true,
     Cell: ({ row }: any) => (
       <button
-        className="text-blue-500"
+        className="text-blue-500 dark:text-toast"
         onClick={() => router.push(`/admin/orders/${row.original.id}`)}
       >
         View Details

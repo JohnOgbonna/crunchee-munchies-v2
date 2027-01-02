@@ -5,7 +5,7 @@ import { fetchOrdersForAdmin } from '@/app/actions/fetchOrderForAdmin';
 import { OrderType } from '@/app/typesAndInterfaces/orderTypes';
 import OrderTable from './ordersTable';
 import OrderSearchBar from './orderSearchBar';
-import { validateCognitoToken } from '@/app/lib/auth/validateCognitoToken';
+import { clearAdminSession, hasAdminSession } from '@/app/lib/auth/adminSession';
 import { useRouter } from 'next/navigation'; // <-- FIXED
 
 export default function AdminOrdersPage() {
@@ -20,15 +20,11 @@ export default function AdminOrdersPage() {
     const router = useRouter();
 
     useEffect(() => {
-        const token = localStorage.getItem('cognitoToken') || sessionStorage.getItem('cognitoToken');
-        if (!token) {
+        if (!hasAdminSession()) {
+            clearAdminSession();
+            setValidationFailed(true);
             router.push('/admin'); // redirect to login
         }
-        else if (!validateCognitoToken(token)) {
-            setValidationFailed(() => true);
-            localStorage.removeItem('cognitoToken');
-        }
-
     }, [router]);
 
     useEffect(() => {
@@ -56,20 +52,20 @@ export default function AdminOrdersPage() {
 
     if (validationFailed) {
         return (
-            <div className="flex flex-col items-center justify-center min-h-screen text-slate-800">
+            <div className="flex flex-col items-center justify-center min-h-screen text-ink">
                 <h1 className="text-2xl font-bold mb-4">Invalid Token</h1>
                 <p className="text-lg">Please sign in again.</p>
             </div>
         );
     }
     else if (loading) return (
-        <div className="flex flex-col items-center justify-center min-h-screen text-slate-800">
+        <div className="flex flex-col items-center justify-center min-h-screen text-ink">
             <h1 className="text-2xl font-bold mb-4">Loading...</h1>
         </div>
     );
     else return (
-        <div className="min-h-screen bg-[#fff9f2] p-4 text-slate-800">
-            <h1 className="text-3xl font-bold mb-4 text-primary">Admin Orders</h1>
+        <div className="min-h-screen bg-[#fff9f2] dark:bg-sand p-4 text-ink">
+            <h1 className="text-3xl font-bold mb-4 text-ink">Admin Orders</h1>
 
             <div className="mb-4">
                 <OrderSearchBar searchTerm={searchTerm} onSearchChange={setSearchTerm} />

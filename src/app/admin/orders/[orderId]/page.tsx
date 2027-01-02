@@ -16,7 +16,7 @@ const OrderDetailPage = ({ params }: OrderDetailPageProps) => {
   const { isAdmin, validationFailed, validating } = useValidateAdmin();
 
   if (validating || validationFailed) return (
-    <div className="flex flex-col items-center justify-center min-h-screen text-slate-800">
+    <div className="flex flex-col items-center justify-center min-h-screen text-ink">
       <h1 className="text-2xl font-bold mb-4">
         {validationFailed ? 'Invalid Token' : 'Validating...'}
       </h1>
@@ -26,7 +26,7 @@ const OrderDetailPage = ({ params }: OrderDetailPageProps) => {
 
   return (
     <div className="max-w-5xl mx-auto">
-      {isAdmin && <h2 className="font-bold text-[1.5rem] text-slate-700">Admin</h2>}
+      {isAdmin && <h2 className="font-bold text-[1.5rem] text-copy">Admin</h2>}
       <OrderDetailView orderId={params.orderId} isAdmin={isAdmin} />
     </div>
   );
