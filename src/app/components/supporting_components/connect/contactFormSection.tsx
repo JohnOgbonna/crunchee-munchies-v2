@@ -2,7 +2,8 @@
 
 import { set, useForm } from "react-hook-form";
 import { toast, Toaster } from "sonner";
-import { connectContent, formData } from "@/app/data/connectContent";
+import { connectContent } from "@/app/data/connectContent";
+import { ConnectFormFields, formData } from "@/app/data/contactFormFields";
 import { sendMessage } from "@/app/actions/sendMessage";
 import { BaseSyntheticEvent, useState } from "react";
 import Confirmation from "../confirmation";
@@ -79,7 +80,7 @@ export default function ContactFormSection() {
                 onSubmit={handleSubmit(onSubmit)}
                 className="gap-y-4 flex flex-col items-center md:flex-row md:flex-wrap md:justify-center md:gap-x-2 lg:gap-x-4"
             >
-                {Object.values(connectContent.contactForm.formFields).map((field) => (
+                {Object.values(ConnectFormFields).map((field) => (
                     <div
                         key={field.id}
                         className={`flex flex-col w-full sm:max-w-[450px] ${field.inputType !== "textarea" ? "md:w-[45%]" : "md:max-w-[600px]"

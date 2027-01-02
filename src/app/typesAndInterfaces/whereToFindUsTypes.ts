@@ -7,18 +7,19 @@ export interface Location {
     title: string;
     link: string;
     images: string[];
-    locations: Record<string, Location>;
+    locations: Location[];
   }
   
   export interface WhereToFindUsContent {
+    title: string;
     premiumSellers: {
       title: string;
       description: string;
-      sellers: Record<string, Seller>;
+      sellers: Seller[];
     };
     supplyTo: {
       title: string;
       description: string;
-      sellers: Record<string, Seller>;
+      sellers: Seller[];
     };
   }

@@ -19,7 +19,7 @@ export interface TopicSection {
   title: string;
   type: "topic";
   description: string;
-  subSections: Record<string, TopicItem>;
+  subSections: TopicItem[];
 }
 
 export interface BasicListItem {
@@ -31,7 +31,8 @@ export interface BasicListSection {
   title: string;
   type: "basicList";
   description: string;
-  listItems: Record<string, BasicListItem>;
+  endMessage: string;
+  listItems: BasicListItem[];
 }
 
 export interface BasicQuoteSection {
@@ -46,7 +47,10 @@ export type AboutUsSection =
   | BasicListSection
   | BasicQuoteSection;
 
-export type AboutUsContent = Record<string, AboutUsSection>;
+export interface AboutUsContent {
+  title: string;
+  sections: AboutUsSection[];
+}
 
 export interface Section {
     type: 'hero' | 'topic' | 'basicList' | 'basicQuote';

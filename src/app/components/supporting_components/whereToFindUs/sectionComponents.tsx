@@ -1,7 +1,7 @@
 import { Seller } from "@/app/typesAndInterfaces/whereToFindUsTypes";
 import Link from "next/link";
 import { motion } from "framer-motion"
-import { delayedFadeInAnimationVariants } from "@/app/data/ui";
+import { delayedFadeInAnimationVariants, slideIn } from "@/app/data/ui";
 import Image from "next/image";
 
 export const PremiumSeller = ({ seller }: { seller: Seller }) => {
@@ -9,13 +9,7 @@ export const PremiumSeller = ({ seller }: { seller: Seller }) => {
         <div className="my-6">
             <div className="mx-auto max-w-[1440px] p-4">
                 <motion.h3 className="text-xl font-semibold my-4"
-                    variants={{
-                        hidden: { opacity: .01, x: -155 },
-                        visible: { opacity: 1, x: 0 }
-                    }}
-                    initial="hidden"
-                    whileInView={"visible"}
-                    transition={{ duration: 0.5, delay: 1.2, ease: "easeInOut", x: { type: "spring", stiffness: 30 }, opacity: { duration: .8, delay: 0.2, ease: "easeInOut" } }}
+                    {...slideIn({ delay: 1.2 })}
                 >{seller.title}</motion.h3>
                 <Link href={seller.link} target="_blank" className="text-blue-600 underline italic">
                     Find them online here!
@@ -46,16 +40,9 @@ export const PremiumSeller = ({ seller }: { seller: Seller }) => {
                 </div>
             </div>
             <div className="mx-auto max-w-[1440px] p-4">
-                {Object.entries(seller.locations).map(([locKey, location]) => (
-                    <motion.div key={locKey} className="mt-4"
-                        variants={{
-                            hidden: { opacity: .01, x: -155 },
-                            visible: { opacity: 1, x: 0 }
-                        }}
-                        initial="hidden"
-                        whileInView={"visible"}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: 1.2, ease: "easeInOut", x: { type: "spring", stiffness: 30 }, opacity: { duration: .8, delay: 0.2, ease: "easeInOut" } }}
+                {seller.locations.map((location) => (
+                    <motion.div key={location.address} className="mt-4"
+                        {...slideIn({ delay: 1.2, once: true })}
                     >
                         <p className="font-semibold text-[1.1rem] mb-2">Address: {location.address}</p>
                         <Link href={location.googleMapsLink} target="_blank" className="text-blue-600 underline">
@@ -68,22 +55,15 @@ export const PremiumSeller = ({ seller }: { seller: Seller }) => {
     );
 };
 
-export const SupplyToSeller = ({ sellers }: { sellers: Record<string, Seller> }) => {
+export const SupplyToSeller = ({ sellers }: { sellers: Seller[] }) => {
     return (
         <div className="mb-6 px-4 pt-6 md:pt-0 flex flex-col justify-center">
-            {Object.entries(sellers).map(([key, seller]) => (
-                <div key={key} className="mb-10 border-b border-slate-500 pb-4 last:border-none">
+            {sellers.map((seller) => (
+                <div key={seller.title} className="mb-10 border-b border-slate-500 pb-4 last:border-none">
                     <div className="md:flex flex-row-reverse gap-6 justify-center items-center mx-auto">
                         <div className="">
                             <motion.h3 className="text-xl font-semibold mb-4"
-                                variants={{
-                                    hidden: { opacity: .01, x: -155 },
-                                    visible: { opacity: 1, x: 0 }
-                                }}
-                                initial="hidden"
-                                whileInView={"visible"}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.5, delay: .7, ease: "easeInOut", x: { type: "spring", stiffness: 30 }, opacity: { duration: .8, delay: 0.2, ease: "easeInOut" } }}
+                                {...slideIn({ once: true })}
 
                             >{seller.title}</motion.h3>
                             <Link href={seller.link} target="_blank" className="text-blue-600 underline italic">
@@ -113,19 +93,12 @@ export const SupplyToSeller = ({ sellers }: { sellers: Record<string, Seller> })
                     </div>
                     <div>
                         <motion.h4 className="text-lg font-semibold mt-8 md:mt-2 underline"
-                            variants={{
-                                hidden: { opacity: .01, x: -155 },
-                                visible: { opacity: 1, x: 0 }
-                            }}
-                            initial="hidden"
-                            whileInView={"visible"}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: 1.2, ease: "easeInOut", x: { type: "spring", stiffness: 30 }, opacity: { duration: .8, delay: 0.2, ease: "easeInOut" } }}
+                            {...slideIn({ delay: 1.2, once: true })}
 
                         >Locations:</motion.h4>
                         <div>
-                            {Object.entries(seller.locations).map(([locKey, location]) => (
-                                <div key={locKey} className="mt-4">
+                            {seller.locations.map((location) => (
+                                <div key={location.address} className="mt-4">
                                     <p className="font-semibold">Address: {location.address}</p>
                                     <Link href={location.googleMapsLink} target="_blank" className="text-blue-600 underline">
                                         View on Google Maps

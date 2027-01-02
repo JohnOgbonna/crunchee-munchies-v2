@@ -41,7 +41,13 @@ export interface CustomerFormData {
     postalZipCode?: string;
 }
 
-export const customerFields: { [key: string]: customerField } = {
+type OrderFieldName = keyof FormDataType;
+
+// Each field's id is the name the form saves it under. The type makes it match both its
+// key here and a name in formSchema below, so a mismatch is an error instead of lost data.
+export const customerFields: {
+    [Name in OrderFieldName]: customerField & { id: Name; dependsOn?: OrderFieldName }
+} = {
     firstName: {
         id: 'firstName',
         display: 'First Name',
@@ -51,7 +57,7 @@ export const customerFields: { [key: string]: customerField } = {
     lastName: {
         id: 'lastName',
         display: 'Last Name',
-        required: false,
+        required: true,
         inputType: 'text',
     },
     email: {
@@ -118,8 +124,6 @@ const deliveryFields = [
 ] as const;
 
 // 🔹 Define Schema with Zod
-// Each field's id in customerFields is the name the form saves it under, so it must
-// match a key here: the schema silently drops any name it doesn't know.
 export const formSchema = z.object({
     firstName: z.string().min(1, "First name is required"),
     lastName: z.string().min(1, "Last name is required"),

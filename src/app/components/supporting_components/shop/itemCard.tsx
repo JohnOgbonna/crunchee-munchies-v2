@@ -5,7 +5,7 @@ import Link from "next/link";
 import ItemImage from "./itemImage";
 import { getCheapestVariant, getPriceLabel } from "@/app/lib/itemPrice";
 import { motion } from "framer-motion";
-import { delayedFadeInAnimationVariants } from "@/app/data/ui";
+import { delayedFadeInAnimationVariants, slideIn } from "@/app/data/ui";
 
 interface ItemCardProps {
     link: string
@@ -32,14 +32,7 @@ const ItemCard: React.FC<ItemCardProps> = ({ item, link, index }) => {
             </motion.div>
             <motion.div
                 className="w-full"
-                variants={{
-                    hidden: { opacity: .01, x: -155 },
-                    visible: { opacity: 1, x: 0 }
-                }}
-                initial="hidden"
-                whileInView={"visible"}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 1.2, ease: "easeInOut", x: { type: "spring", stiffness: 30 }, opacity: { duration: .8, delay: 0.2, ease: "easeInOut" } }}
+                {...slideIn({ delay: 1.2, once: true })}
 
             >
                 <motion.h2 className="text-xl font-semibold">{item.name}</motion.h2>

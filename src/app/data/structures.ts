@@ -1,8 +1,3 @@
-import { sign } from "crypto";
-import { itemDataMap } from "./items"
-import { signOut } from "../lib/cognitoAuth";
-
-
 export interface NavSubsections {
     [key: string]: {
         [key: string]: {
@@ -31,21 +26,4 @@ export const adminNavSections = {
     items: 'Items',
     account: 'Account',
     signOut: 'Sign Out',
-}
-
-export const navSubsections: NavSubsections = {
-    shop: {
-        [itemDataMap.chin_chin_standard.name]: {
-            link: 'shop/chin_chin_standard',
-        },
-        [itemDataMap.chin_chin_wholesale.name]: {
-            link: 'shop/chin_chin_wholesale',
-        },
-        [itemDataMap.chin_chin_event_order.name]: {
-            link: 'shop/chin_chin_event_order',
-        },
-        [itemDataMap.chin_chin_bundle.name]: {
-            link: 'shop/chin_chin_bundle',
-        },
-    },
 }

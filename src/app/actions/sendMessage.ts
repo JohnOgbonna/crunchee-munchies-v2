@@ -1,6 +1,6 @@
 'use server';
 
-import { formData } from "../data/connectContent";
+import { formData } from "../data/contactFormFields";
 import { fetchItems } from "./shop";
 
 const LAMBDA_ENDPOINT = process.env.NEXT_LAMBDA_MESSAGE_URL as string;

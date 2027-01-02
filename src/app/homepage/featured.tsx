@@ -1,8 +1,11 @@
 import Link from "next/link";
 import ItemImage from "../components/supporting_components/shop/itemImage";
+import { homeContent } from "../data/homeContent";
 import { getCachedItems } from "../lib/fetchItems";
 import { getCheapestVariant, getPriceLabel } from "../lib/itemPrice";
 import { item } from "../typesAndInterfaces/orderTypes";
+
+const { title, link, pickupOnlyLabel } = homeContent.products;
 
 const ProductCard = ({ item, large }: { item: item; large: boolean }) => {
     const variant = getCheapestVariant(item);
@@ -23,7 +26,7 @@ const ProductCard = ({ item, large }: { item: item; large: boolean }) => {
                 <h3 className={`font-bold text-navy leading-snug ${large ? "text-2xl md:text-3xl" : "text-base md:text-xl"}`}>{item.name}</h3>
                 {large && <p className="mt-2 leading-relaxed">{item.description}</p>}
                 <p className={`font-semibold mt-auto pt-2 ${large ? "text-lg" : "text-sm md:text-base"}`}>{getPriceLabel(item)}</p>
-                {pickupOnly && <p className="text-sm text-toast font-semibold">Pickup only</p>}
+                {pickupOnly && <p className="text-sm text-toast font-semibold">{pickupOnlyLabel}</p>}
             </div>
         </Link>
     );
@@ -43,8 +46,8 @@ export default async function Featured() {
     return (
         <section className="px-5 py-14 md:px-8 md:py-20 max-w-[1200px] mx-auto">
             <div className="flex items-baseline justify-between gap-4 mb-6 md:mb-8">
-                <h2 className="font-extrabold tracking-tight text-navy text-3xl md:text-4xl">What we make</h2>
-                <Link href="/shop" className="flex-none font-semibold text-navy underline underline-offset-4 hover:text-toast">See all</Link>
+                <h2 className="font-extrabold tracking-tight text-navy text-3xl md:text-4xl">{title}</h2>
+                <Link href={link.href} className="flex-none font-semibold text-navy underline underline-offset-4 hover:text-toast">{link.label}</Link>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5">
                 {items.map((item, index) => <ProductCard key={item.id} item={item} large={index === 0} />)}
