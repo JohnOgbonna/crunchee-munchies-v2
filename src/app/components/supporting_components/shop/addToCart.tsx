@@ -6,17 +6,16 @@ import { toast } from "sonner";
 import { useOrderContext } from "@/app/context/OrderContext";
 import { shopContent } from "@/app/data/shopContent";
 import { isSoldByKg } from "@/app/lib/itemPrice";
+import { getQuantityLimits } from "@/app/lib/variants";
 import { itemSizeVariation } from "@/app/typesAndInterfaces/orderTypes";
 
-const DEFAULT_MAXIMUM = 300;
 const stepButton = "h-12 flex-none flex items-center justify-center rounded-full text-2xl font-bold text-navy hover:bg-peach disabled:opacity-30 disabled:hover:bg-transparent transition-colors";
 
 // Give this a key of the variant's id, so each size starts with its own quantity
 const AddToCart = ({ variant }: { variant: itemSizeVariation }) => {
     const { orders, addOrder } = useOrderContext();
     const inCart = orders[variant.parentId]?.variations[variant.id]?.quantity ?? 0;
-    const minimum = Math.max(variant.minimumQuantity ?? 1, 1);
-    const maximum = variant.maximumQuantity ?? DEFAULT_MAXIMUM;
+    const { minimum, maximum } = getQuantityLimits(variant);
     const unit = isSoldByKg(variant) ? " kg" : "";
 
     // Text rather than a number, so the box can be empty while someone types

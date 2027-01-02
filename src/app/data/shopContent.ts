@@ -27,3 +27,20 @@ export const shopContent = {
     completeOrderLabel: "Complete order",
     suggestedTitle: "More from our shop",
 };
+
+// The cart that slides out from the side
+export const cartContent = {
+    title: "Your order",
+    closeLabel: "Close cart",
+    loadingLabel: "Loading your order...",
+    emptyTitle: "Your cart is empty",
+    emptyDescription: "Find your crunch and it'll show up here.",
+    shopLabel: "Browse the shop",
+    separateOrdersNote: "Each product is its own order, so you'll complete them one at a time.",
+    unavailableLabel: "This item is no longer available.",
+    editLabel: "Edit",
+    removeLabel: "Remove",
+    totalLabel: "Total",
+    emptyCartLabel: "Empty cart",
+    emptyCartQuestion: "Remove everything from your cart?",
+};

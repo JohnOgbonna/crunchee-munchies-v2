@@ -49,3 +49,10 @@ export function getFlavors(variants: itemSizeVariation[] = []): itemFlavor[] {
     variants.forEach(({ flavor }) => flavor && flavors.set(flavor.id, flavor));
     return Array.from(flavors.values());
 }
+
+const DEFAULT_MAXIMUM = 300;
+
+export const getQuantityLimits = ({ minimumQuantity, maximumQuantity }: itemSizeVariation) => ({
+    minimum: Math.max(minimumQuantity ?? 1, 1),
+    maximum: maximumQuantity ?? DEFAULT_MAXIMUM,
+});
