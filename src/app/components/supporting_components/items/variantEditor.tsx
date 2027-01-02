@@ -1,7 +1,8 @@
 // components/supporting_components/items/variantEditor.tsx
 
-import React from 'react';
-import { itemSizeVariation } from '@/app/typesAndInterfaces/orderTypes';
+import React, { useEffect, useState } from 'react';
+import { getCachedFlavors } from '@/app/lib/fetchFlavors';
+import { itemFlavor, itemSizeVariation } from '@/app/typesAndInterfaces/orderTypes';
 import { itemVariantEditableFields } from '@/app/data/itemEditableFields';
 
 type Props = {
@@ -9,7 +10,7 @@ type Props = {
     onChange: (
         variantId: string,
         field: keyof itemSizeVariation,
-        value: string | number | boolean
+        value: string | number | boolean | itemFlavor | undefined
     ) => void;
     onSave: (id: string) => void;
     onCancel: (id: string) => void;
@@ -17,6 +18,12 @@ type Props = {
 };
 
 const VariantEditor = ({ variant, onChange, onSave, onCancel, onDelete }: Props) => {
+    const [flavors, setFlavors] = useState<Record<string, itemFlavor>>({});
+
+    useEffect(() => {
+        getCachedFlavors().then(setFlavors).catch(() => setFlavors({}));
+    }, []);
+
     const handleChange = (field: keyof itemSizeVariation) => (
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
     ) => {
@@ -34,6 +41,25 @@ const VariantEditor = ({ variant, onChange, onSave, onCancel, onDelete }: Props)
         <div className="flex-1 space-y-3">
             {Object.entries(itemVariantEditableFields).map(([key, config]) => {
                 const field = key as keyof itemSizeVariation;
+                if (config.type === 'flavor') {
+                    return (
+                        <label key={key} className="block mb-3">
+                            <select
+                                // Redrawn once the flavors load, so the current one is picked
+                                key={Object.keys(flavors).length}
+                                className="border rounded px-2 py-1 w-full text-sm"
+                                defaultValue={variant.flavor?.id ?? ''}
+                                onChange={(e) => onChange(variant.id, 'flavor', flavors[e.target.value])}
+                            >
+                                <option value="">No flavor</option>
+                                {Object.values(flavors).map(({ id, name }) => (
+                                    <option key={id} value={id}>{name}</option>
+                                ))}
+                            </select>
+                            <span className="block text-[10px] text-gray-500 mt-1">{config.label}</span>
+                        </label>
+                    );
+                }
                 const value = variant[field] ?? '';
                 const placeholder = config.placeholder ?? field;
                 const label = config.label ?? field;

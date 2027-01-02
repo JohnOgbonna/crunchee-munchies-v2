@@ -69,7 +69,7 @@ function NavbarComponent({ pathname }: { pathname: string }) {
                         <Link
                             href={isAdminPath ? "/admin" : "/"}
                             onClick={closeMenu}
-                            className="text-xl md:text-[1.4rem] font-extrabold tracking-tight whitespace-nowrap hover:text-toast transition-colors"
+                            className="text-xl [@media(max-width:359px)]:text-[1.05rem] md:text-[1.4rem] font-extrabold tracking-tight whitespace-nowrap hover:text-toast transition-colors"
                         >
                             {isAdminPath ? "Admin" : siteInfo.name}
                         </Link>

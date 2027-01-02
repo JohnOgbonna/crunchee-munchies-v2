@@ -1,5 +1,6 @@
 "use client";
 
+import { getVariantName } from "@/app/lib/variants";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast, Toaster } from "sonner";
@@ -98,7 +99,7 @@ const CustomerDetailsForm = ({ item, items }: CustomerDetailsFormProps) => {
                         <p className="text-[12px] text-red-600 italic">Note: This order is only available for pick up because of these items:</p>}
                     {Object.values(selectedSizeVariants).map((sizeVariant) => {
                         if (sizeVariant.pickupOnly) {
-                            return <p key={sizeVariant.id} className="text-[12px] text-red-600 italic mt-[2px]">{`- ${sizeVariant.name}`}</p>
+                            return <p key={sizeVariant.id} className="text-[12px] text-red-600 italic mt-[2px]">{`- ${getVariantName(sizeVariant)}`}</p>
                         }
                     })}
                 </div>

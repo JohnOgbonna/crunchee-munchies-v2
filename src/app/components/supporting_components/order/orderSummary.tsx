@@ -1,6 +1,7 @@
 'use client'
 import React from "react";
 import { item, itemId, itemSizeVariation } from "@/app/typesAndInterfaces/orderTypes";
+import { getVariantName } from "@/app/lib/variants";
 import Link from "next/link";
 import CloseIcon from "../icons/close";
 import { useOrderContext } from "@/app/context/OrderContext";
@@ -75,7 +76,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({ selectedItemId, orders, isN
                         <li key={variantId} className="flex gap-x-2 items-center text-gray-700 w-full text-[.8rem] md:text-[.9rem] justify-between">
                             <span className="w-[120px] md:w-[180px] text-center">
                                 <span>
-                                    {`${variations[variantId].name} - `}
+                                    {`${getVariantName(variations[variantId])} - `}
                                     <span className="font-semibold">{`$${variations[variantId].price}`}</span>
                                 </span>
                             </span>

@@ -2,20 +2,11 @@
 'use server';
 
 import { secureSupabase } from '@/utils/supabase';
+import { ItemVariantUpdate } from '@/app/typesAndInterfaces/orderTypes';
 
 export const updateItemVariantInDb = async (
   variantId: string,
-  updates: Partial<{
-    name: string;
-    description: string;
-    price: number;
-    bundleSize?: number;
-    savings?: number;
-    minimum_quantity?: number;
-    maximum_quantity?: number;
-    list_order?: number;
-    pickup_only?: boolean;
-  }>
+  updates: Partial<ItemVariantUpdate>
 ) => {
   const { error } = await secureSupabase
     .from('item_variations')

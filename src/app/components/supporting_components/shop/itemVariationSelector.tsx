@@ -1,38 +1,72 @@
 'use client';
 
-import React from "react";
-import { useSearchParams, usePathname, useRouter } from "next/navigation";
-import { itemId, itemSizeVariation } from "@/app/typesAndInterfaces/orderTypes";
+import { usePathname, useSearchParams } from "next/navigation";
+import { shopContent } from "@/app/data/shopContent";
+import { getVariantPriceLabel } from "@/app/lib/itemPrice";
+import { getFlavors, getSizeName } from "@/app/lib/variants";
+import { itemSizeVariation } from "@/app/typesAndInterfaces/orderTypes";
+import OptionPicker from "./optionPicker";
 
 interface ItemVariationSelectorProps {
-    itemId: itemId;
     variations: itemSizeVariation[];
-    selectedVariantId: string;
+    selected: itemSizeVariation;
 }
 
-const ItemVariationSelector: React.FC<ItemVariationSelectorProps> = ({ variations, selectedVariantId }) => {
+const ItemVariationSelector = ({ variations, selected }: ItemVariationSelectorProps) => {
     const searchParams = useSearchParams();
     const pathname = usePathname();
-    const router = useRouter();
+    const flavors = getFlavors(variations);
+    const sizes = variations.filter(({ flavor }) => flavor?.id === selected.flavor?.id);
 
-    const handleSelectVariation = (variantId: string) => {
+    // Keeps the choice in the address so it can be shared, without reloading the page
+    const selectVariation = (variantId: string) => {
         const params = new URLSearchParams(searchParams.toString());
         params.set("variant", variantId);
-        router.replace(`${pathname}?${params.toString()}`);
+        window.history.replaceState(null, "", `${pathname}?${params.toString()}`);
+    };
+
+    // Stays on the same size when the new flavor comes in it
+    const selectFlavor = (flavorId: string) => {
+        const options = variations.filter(({ flavor }) => flavor?.id === flavorId);
+        const match = options.find((option) => getSizeName(option) === getSizeName(selected))
+            ?? options.find(({ isAvailable }) => isAvailable)
+            ?? options[0];
+        selectVariation(match.id);
+    };
+
+    // Sizes go by name, so "750g" is the same box in every flavor and only its price changes
+    const selectSize = (sizeName: string) => {
+        const match = sizes.find((size) => getSizeName(size) === sizeName);
+        if (match) selectVariation(match.id);
     };
 
     return (
-        <div className="flex justify-center md:flex-col space-x-2 md:space-x-0 md:space-y-2 overflow-auto md:overflow-visible p-2 md:w-[150px]">
-            {variations && variations.map((variation) => (
-                <button
-                    key={variation.id}
-                    className={`px-4 py-2 border rounded-lg text-[1rem] ${selectedVariantId === variation.id ? 'bg-slate-700 border-slate-700 text-white' : 'bg-[#f5e3c5] border-slate-300 hover:border-slate-700'}`}
-                    onClick={() => handleSelectVariation(variation.id)}
-                >
-                    {variation.name}
-                </button>
-            ))}
-        </div>
+        <>
+            {flavors.length > 1 && (
+                <OptionPicker
+                    className="mt-9 md:mt-6"
+                    title={shopContent.chooseFlavorLabel}
+                    highlightId="selected-flavor"
+                    selectedId={selected.flavor?.id}
+                    onSelect={selectFlavor}
+                    options={flavors.map(({ id, name }) => ({ id, label: name }))}
+                />
+            )}
+            {sizes.length > 1 && (
+                <OptionPicker
+                    className={flavors.length > 1 ? "mt-6 md:mt-5" : "mt-9 md:mt-6"}
+                    title={flavors.length > 1 ? shopContent.chooseSizeLabel : shopContent.chooseLabel}
+                    highlightId="selected-size"
+                    selectedId={getSizeName(selected)}
+                    onSelect={selectSize}
+                    options={sizes.map((size) => ({
+                        id: getSizeName(size),
+                        label: getSizeName(size),
+                        detail: size.isAvailable === false ? shopContent.soldOutLabel : getVariantPriceLabel(size),
+                    }))}
+                />
+            )}
+        </>
     );
 };
 

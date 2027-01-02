@@ -1,6 +1,8 @@
 "use server";
 
 import { secureSupabase } from "@/utils/supabase";
+import { getCachedFlavors } from "@/app/lib/fetchFlavors";
+import { formatVariant } from "@/app/lib/variants";
 import { item, itemSizeVariation } from "@/app/typesAndInterfaces/orderTypes";
 
 export async function fetchOrderDetail(orderId: string, email?: string) {
@@ -43,42 +45,16 @@ export async function fetchOrderDetail(orderId: string, email?: string) {
 
     if (itemsError) throw itemsError;
 
+    const flavors = await getCachedFlavors();
+
     // 3. Format each order item
     const formattedOrderItems = orderItems.map((orderItem: any) => {
       const variant = orderItem.item_variations;
       const parent = variant?.items;
 
-      const variation: itemSizeVariation = {
-        id: variant.id,
-        parentId: variant.parent_id,
-        name: variant.name,
-        price: variant.price,
-        description: variant.description,
-        type: variant.type,
-        url: variant.url,
-        maximumQuantity: variant.maximum_quantity || undefined,
-        minimumQuantity: variant.minimum_quantity || undefined,
-        savings: variant.savings || undefined,
-        bundleSize: variant.bundle_size || undefined,
-        listOrder: variant.list_order || undefined,
-        pickupOnly: variant.pickup_only
-      };
+      const variation = formatVariant(variant, flavors);
 
-      const sizeVariants: itemSizeVariation[] = (parent?.item_variations || []).map((v: any) => ({
-        id: v.id,
-        parentId: v.parent_id,
-        name: v.name,
-        price: v.price,
-        description: v.description,
-        type: v.type,
-        url: v.url,
-        maximumQuantity: v.maximum_quantity || undefined,
-        minimumQuantity: v.minimum_quantity || undefined,
-        savings: v.savings || undefined,
-        bundleSize: v.bundle_size || undefined,
-        listOrder: v.list_order || undefined,
-        pickupOnly: v.pickup_only
-      }));
+      const sizeVariants: itemSizeVariation[] = (parent?.item_variations || []).map((v: any) => formatVariant(v, flavors));
 
       const parentItem: item = {
         id: parent.id,

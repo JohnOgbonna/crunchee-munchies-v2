@@ -1,4 +1,5 @@
 import { submitOrder } from "@/app/actions/submitOrder";
+import { getVariantName } from "@/app/lib/variants";
 import { item, itemId, itemSizeVariation, Orders, sendOrder, sendOrderVariations } from "@/app/typesAndInterfaces/orderTypes";
 import { FormDataType } from "@/app/data/customerFields";
 
@@ -31,7 +32,7 @@ export const handleOrderSubmission = async (
     }
 
     // Deconstruct selected item
-    const { id, type, name, description, flavor_variant, heroImage, listOrder } = selectedItem;
+    const { id, type, name, description, heroImage, listOrder } = selectedItem;
     const variations: sendOrderVariations = {};
 
     if (!selectedItem.size_variants) {
@@ -48,6 +49,13 @@ export const handleOrderSubmission = async (
         }
     })
 
+    const soldOut = Object.values(selectedSizeVariants).find(({ isAvailable }) => isAvailable === false);
+    if (soldOut) {
+        toast(`${getVariantName(soldOut)} is sold out. Please remove it to continue.`, { error: true });
+        setLoading(false);
+        return;
+    }
+
     if(selectedItem.size_variants.some(variant=>variant.pickupOnly) && data.needsDelivery){
         toast("This item is only available for pickup in North West Calgary", { error: true });
         setLoading(false);
@@ -59,7 +67,8 @@ export const handleOrderSubmission = async (
         if (selectedOrder.variations[variant.id]) {
             variations[variant.id] = {
                 quantity: selectedOrder.variations[variant.id].quantity,
-                name: variant.name,
+                name: getVariantName(variant), // emails show this, so it has to say which flavor
+                flavor: variant.flavor?.name,
                 id: variant.id,
                 price: variant.price,
                 description: variant.description,
@@ -79,7 +88,6 @@ export const handleOrderSubmission = async (
         type,
         name,
         description,
-        flavor_variant,
         heroImage,
         listOrder,
         variations

@@ -1,6 +1,7 @@
 'use client';
 
 import { item, itemId, itemSizeVariation } from "@/app/typesAndInterfaces/orderTypes";
+import { getVariantName } from "@/app/lib/variants";
 import CloseIcon from "../icons/close";
 import { useOrderContext } from "@/app/context/OrderContext";
 import Link from "next/link";
@@ -64,9 +65,9 @@ const ExpandedOrderView: React.FC<ExpandedOrderViewProps> = ({ selectedItemId, o
             orderTotal += itemTotal;
             return (
               <li key={variantId} className="flex items-center justify-between border-b pb-2">
-                <Image src={variation.url || selectedItem?.heroImage || 'image'} alt={variation.name} className="w-16 h-16 object-cover rounded" width={64} height={64} />
+                <Image src={variation.url || selectedItem?.heroImage || 'image'} alt={getVariantName(variation)} className="w-16 h-16 object-cover rounded" width={64} height={64} />
                 <div className="flex items-center gap-4 sm:text-sm">
-                  <p className="font-semibold">{variation.name}</p>
+                  <p className="font-semibold">{getVariantName(variation)}</p>
                   <p className="font-semibold text-gray-700">{`$${variation.price.toFixed(2)} x ${orderItem.quantity}`}</p>
                   <p className="font-bold">= ${itemTotal.toFixed(2)}</p>
                 </div>

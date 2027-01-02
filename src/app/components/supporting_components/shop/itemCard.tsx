@@ -1,48 +1,41 @@
-'use client'
-import React from "react";
-import { item } from "@/app/typesAndInterfaces/orderTypes";
 import Link from "next/link";
+import { shopContent } from "@/app/data/shopContent";
+import { getCheapestVariant, getPriceLabel, isPickupOnly, isSoldOut } from "@/app/lib/itemPrice";
+import { getFlavors } from "@/app/lib/variants";
+import { item } from "@/app/typesAndInterfaces/orderTypes";
 import ItemImage from "./itemImage";
-import { getCheapestVariant, getPriceLabel } from "@/app/lib/itemPrice";
-import { motion } from "framer-motion";
-import { delayedFadeInAnimationVariants, slideIn } from "@/app/data/ui";
 
-interface ItemCardProps {
-    link: string
-    item: item;
-    index: number
-}
-
-const ItemCard: React.FC<ItemCardProps> = ({ item, link, index }) => {
+const ItemCard = ({ item }: { item: item }) => {
     const cheapestVariant = getCheapestVariant(item);
-    const priceLabel = getPriceLabel(item);
-    return (
-        <Link href={`/${link}${cheapestVariant ? '?variant=' + cheapestVariant.id : ""}`} className="w-full bg-[#f5e3c5] rounded-lg shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105  flex flex-col items-center cursor-pointer justify-between p-4 h-full">
-            <motion.div className="flex-1 flex items-center justify-center mb-2 w-full"
-                variants={delayedFadeInAnimationVariants}
-                initial="initial"
-                whileInView={"animate"}
-                custom={index}
-                viewport={{ once: true }}
-            >
-                <ItemImage
-                    item={item}
-                    className="object-contain h-[200px] w-full transition-all duration-300 ease-in-out rounded-lg"
-                />
-            </motion.div>
-            <motion.div
-                className="w-full"
-                {...slideIn({ delay: 1.2, once: true })}
+    const optionCount = item.size_variants?.length ?? 0;
+    const flavorCount = getFlavors(item.size_variants).length;
 
-            >
-                <motion.h2 className="text-xl font-semibold">{item.name}</motion.h2>
-                <p className="text-gray-700 line-clamp-2 hover:line-clamp-none">{item.description}</p>
-                {priceLabel && <p className="mt-2 text-lg font-bold">{priceLabel}</p>}
-            </motion.div>
+    const details = [
+        isSoldOut(item) && shopContent.soldOutLabel,
+        flavorCount > 1 && shopContent.flavorsLabel(flavorCount),
+        optionCount > 1 && shopContent.optionsLabel(optionCount),
+        isPickupOnly(item) && shopContent.pickupOnlyLabel,
+    ].filter(Boolean).join(" · ");
+
+    // The set height and shortened description keep every card the same size
+    return (
+        <Link
+            href={`/shop/${item.id}${cheapestVariant ? `?variant=${cheapestVariant.id}` : ""}`}
+            className="group h-[228px] lg:h-[258px] flex items-center gap-4 lg:gap-8 p-4 lg:p-6 rounded-2xl bg-sand hover:bg-peach transition-colors"
+        >
+            <ItemImage
+                item={item}
+                sizes="(min-width: 1024px) 200px, 112px"
+                className="flex-none w-28 [@media(max-width:359px)]:w-20 h-36 lg:w-[200px] lg:h-[210px] object-contain transition-transform duration-300 group-hover:scale-105"
+            />
+            <div className="min-w-0">
+                <h3 className="text-xl lg:text-2xl font-bold text-navy leading-snug">{item.name}</h3>
+                <p className="mt-1.5 text-[.95rem] lg:text-base leading-relaxed line-clamp-3">{item.description}</p>
+                <p className="mt-2 lg:mt-3 text-base lg:text-lg font-bold text-navy">{getPriceLabel(item)}</p>
+                {details && <p className="text-sm text-toast font-semibold">{details}</p>}
+            </div>
         </Link>
     );
 };
-
-
 
 export default ItemCard;

@@ -5,12 +5,15 @@ import { revalidateTag } from "next/cache"; // Enables revalidation
 
 import { item, itemSizeVariation } from "../typesAndInterfaces/orderTypes";
 import { cache } from "react";
+import { getCachedFlavors } from "./fetchFlavors";
+import { compareVariants, formatVariant } from "./variants";
 
 // Function to fetch and format item data
 export async function fetchItemsFromDB(): Promise<Record<string, item>> {
-    const { data, error } = await supabase
-        .from("items")
-        .select("*, item_variations(*)"); // Join variations
+    const [{ data, error }, flavors] = await Promise.all([
+        supabase.from("items").select("*, item_variations(*)"), // Join variations
+        getCachedFlavors(),
+    ]);
 
     if (error) throw new Error(error.message);
 
@@ -18,22 +21,8 @@ export async function fetchItemsFromDB(): Promise<Record<string, item>> {
     const formattedItems: Record<string, item> = {};
 
     data.forEach((dbItem) => {
-        const sizeVariants: itemSizeVariation[] = dbItem.item_variations.map((variant: any) => ({
-            parentId: dbItem.id,
-            id: variant.id,
-            name: variant.name,
-            price: variant.price,
-            description: variant.description,
-            type: variant.type,
-            url: variant.url,
-            maximumQuantity: variant.maximum_quantity || undefined,
-            minimumQuantity: variant.minimum_quantity || undefined,
-            savings: variant.savings || undefined,
-            bundleSize: variant.bundle_size || undefined,
-            listOrder: variant.list_order || undefined,
-            pickupOnly: variant.pickup_only,
-            allowDelete: variant.allow_delete
-        }));
+        const sizeVariants: itemSizeVariation[] = dbItem.item_variations.map((row: any) => formatVariant(row, flavors));
+        sizeVariants.sort(compareVariants);
         formattedItems[dbItem.id] = {
             id: dbItem.id,
             type: dbItem.type,

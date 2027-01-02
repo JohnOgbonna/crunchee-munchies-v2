@@ -1,56 +1,53 @@
 import ItemCard from "../components/supporting_components/shop/itemCard";
+import Reveal, { MotionSettings } from "../components/supporting_components/reveal";
+import { shopContent } from "../data/shopContent";
 import { getCachedItems } from "../lib/fetchItems";
 import { getCachedItemTypes } from "../lib/fetchItemTypes";
 
-const Shop: React.FC = async () => {
-    const itemTypes = await getCachedItemTypes();
-    const items = await getCachedItems();
-    const sortedItems = Object.values(items).sort((a, b) => (a.listOrder ?? Infinity) - (b.listOrder ?? Infinity));
-    const sortedItemTypes = Object.values(itemTypes).sort((a, b) => (a.listOrder ?? Infinity) - (b.listOrder ?? Infinity));
+// Refresh products and prices every 5 minutes
+export const revalidate = 300;
 
-    // Group items by type
-    const groupedItems: Record<string, typeof sortedItems> = {};
-    sortedItems.forEach(item => {
-        if (!groupedItems[item.type]) {
-            groupedItems[item.type] = [];
-        }
-        groupedItems[item.type].push(item);
-    });
+const byListOrder = (a: { listOrder?: number }, b: { listOrder?: number }) =>
+    (a.listOrder ?? Infinity) - (b.listOrder ?? Infinity);
+
+export default async function Shop() {
+    const [itemTypes, items] = await Promise.all([getCachedItemTypes(), getCachedItems()]);
+    const sortedItems = Object.values(items).sort(byListOrder);
+
+    const categories = Object.values(itemTypes)
+        .sort(byListOrder)
+        .map((category) => ({ ...category, items: sortedItems.filter(({ type }) => type === category.type) }))
+        .filter((category) => category.items.length > 0);
 
     return (
-        <div className="container mx-auto p-4 text-slate-700">
-            <h1 className="text-3xl font-bold mb-4">Shop</h1>
-            <p className="mb-4">Browse our items!</p>
-            <div>
-                {Object.entries(groupedItems).map(([type, items]) => (
-                    <div key={type} className="mb-16 md:last:mb-10">
-                        <div className="mb-4 max-w-[500px]">
-                            <h2 className="text-2xl font-semibold mb-3 capitalize">{itemTypes[type].name}</h2>
-                            <p>{itemTypes[type].description}</p>
-                        </div>
-                        <div className="relative rounded-lg">
-                            <div className="flex space-x-4 overflow-x-scroll pb-2 w-full scrollbar-hidden">
-                                {items.map((item, index) => (
-                                    <div
-                                        key={item.id}
-                                        className="flex-none w-[90%] max-w-[300px] min-w-[120px] md:w-[35%] md:min-w-[250px] md:max-w-[350px] lg:w-[30%] lg:max-w-[400px] lg:min-w-[325px]"
-                                    >
-                                        <ItemCard item={item} index={index} link={`shop/${item.id}`} />
-                                    </div>
-                                ))}
-                            </div>
-                            {/* Left blur overlay */}
-                            <div className="pointer-events-none absolute top-0 bottom-0 left-0 w-5 md:w-16 bg-gradient-to-r from-[#f5e3c5] to-transparent filter md:blur-[xl]" />
-                            {/* Right blur overlay with increased width and blur filter */}
-                            {items.length > 2 &&
-                                <div className="pointer-events-none absolute top-0 bottom-0 right-0 w-5 md:w-16 bg-gradient-to-l from-[#f5e3c5] to-transparent filter blur-[2xl]" />
-                            }
-                        </div>
+        <div className="text-slate-700">
+            <MotionSettings>
+                <section className="bg-sand">
+                    <div className="px-5 py-10 md:px-8 md:py-14 max-w-[1200px] mx-auto">
+                        <Reveal y={24}>
+                            <p className="text-sm font-semibold text-toast">{shopContent.eyebrow}</p>
+                            <h1 className="mt-3 font-extrabold tracking-tight text-navy text-[2.5rem] leading-[1.08] lg:text-6xl lg:leading-[1.05]">{shopContent.title}</h1>
+                            <p className="mt-4 text-lg leading-relaxed">{shopContent.description}</p>
+                        </Reveal>
                     </div>
+                </section>
+
+                {categories.map((category) => (
+                    <section key={category.type} className="px-5 pt-12 md:px-8 md:pt-16 max-w-[1200px] mx-auto">
+                        <Reveal y={24}>
+                            <h2 className="font-extrabold tracking-tight text-navy text-3xl md:text-4xl capitalize">{category.name}</h2>
+                            {category.description && <p className="mt-2 text-lg max-w-[600px]">{category.description}</p>}
+                        </Reveal>
+                        <div className="mt-6 md:mt-8 grid md:grid-cols-2 gap-3 md:gap-5">
+                            {category.items.map((item, index) => (
+                                <Reveal key={item.id} y={40} order={index % 2} lift>
+                                    <ItemCard item={item} />
+                                </Reveal>
+                            ))}
+                        </div>
+                    </section>
                 ))}
-            </div>
+            </MotionSettings>
         </div>
     );
-};
-
-export default Shop;
+}

@@ -1,26 +1,21 @@
-'use client'
-import { motion } from "framer-motion";
-import { slideIn } from "@/app/data/ui";
-import SuggestedItemCard from "./suggestedItemCard";
+import { shopContent } from "@/app/data/shopContent";
 import { item } from "@/app/typesAndInterfaces/orderTypes";
+import Reveal from "../reveal";
+import ProductCard from "./productCard";
 
-
-const SuggestedItems = ({ items }: { items: item[] }) => {
-    return (
-        <div className="mt-[100px] z-0 relative ">
-            <motion.h3 className="text-2xl font-bold mb-8"
-                {...slideIn()}
-
-            >More From Our Shop</motion.h3>
-            <div
-                className="flex space-x-4 overflow-x-scroll scrollbar-hidden w-full md:space-x-8"
-            >
-                {items.map((item, index) => (
-                    <SuggestedItemCard key={item.id} item={item} index={index} />
-                ))}
-            </div>
+const SuggestedItems = ({ items }: { items: item[] }) => items.length > 0 && (
+    <section className="px-5 pt-16 md:px-8 md:pt-24 max-w-[1200px] mx-auto">
+        <Reveal y={24}>
+            <h2 className="font-extrabold tracking-tight text-navy text-3xl md:text-4xl">{shopContent.suggestedTitle}</h2>
+        </Reveal>
+        <div className="mt-6 md:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
+            {items.map((item, index) => (
+                <Reveal key={item.id} y={40} order={index} lift>
+                    <ProductCard item={item} />
+                </Reveal>
+            ))}
         </div>
-    );
-};
+    </section>
+);
 
 export default SuggestedItems;

@@ -1,5 +1,6 @@
 "use client";
 
+import { getVariantName } from "@/app/lib/variants";
 import { use, useEffect, useMemo, useState } from "react";
 import { fetchOrderDetail } from "@/app/actions/fetchOrderDetails";
 import { fetchedOrder, OrderItemType } from "@/app/typesAndInterfaces/orderTypes";
@@ -191,12 +192,12 @@ const OrderDetailView = ({ orderId, email, isAdmin = false }: OrderDetailViewPro
                     >
                         <img
                             src={item.variant.url}
-                            alt={item.variant.name}
+                            alt={getVariantName(item.variant)}
                             className="w-32 h-32 object-cover rounded-md"
                         />
                         <div className="flex flex-col gap-y-1">
                             <h3 className="text-lg font-semibold text-yellow-600">
-                                {item.variant.name}
+                                {getVariantName(item.variant)}
                             </h3>
                             <p className="text-sm md:text-[1rem] hover:underline hover:text-blue-500">
                                 <Link href={`/shop/${item.parent.id}?`}>

@@ -15,7 +15,6 @@ export const homeContent = {
     products: {
         title: "What we make",
         link: { label: "See all", href: "/shop" },
-        pickupOnlyLabel: "Pickup only",
     },
     about: {
         title: "We're a family owned company",

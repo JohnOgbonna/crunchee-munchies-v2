@@ -1,7 +1,8 @@
 //components/supporting_components/items/adminItemVariants.tsx
 'use client';
 
-import { itemSizeVariation } from '@/app/typesAndInterfaces/orderTypes';
+import { itemFlavor, itemSizeVariation } from '@/app/typesAndInterfaces/orderTypes';
+import { compareVariants, getVariantName } from '@/app/lib/variants';
 import Image from 'next/image';
 import { useMemo, useState, useEffect } from 'react';
 import VariantEditor from './variantEditor';
@@ -25,7 +26,7 @@ const AdminItemVariants = ({ variants }: AdminItemVariantsProps) => {
   }, [variants]);
 
   const sortedVariants = useMemo(
-    () => [...variantList].sort((a, b) => (a.listOrder || 0) - (b.listOrder || 0)),
+    () => [...variantList].sort(compareVariants),
     [variantList]
   );
 
@@ -41,7 +42,7 @@ const AdminItemVariants = ({ variants }: AdminItemVariantsProps) => {
   const handleFieldChange = (
     id: string,
     field: keyof itemSizeVariation,
-    value: string | number | boolean
+    value: string | number | boolean | itemFlavor | undefined
   ) => {
     const parsedValue =
       ['price', 'bundleSize', 'savings', 'minimumQuantity', 'maximumQuantity', 'listOrder'].includes(field)
@@ -77,13 +78,16 @@ const AdminItemVariants = ({ variants }: AdminItemVariantsProps) => {
       name: merged.name,
       description: merged.description,
       price: merged.price,
-      bundleSize: merged.bundleSize,
+      bundle_size: merged.bundleSize,
       savings: merged.savings,
       minimum_quantity: merged.minimumQuantity,
       maximum_quantity: merged.maximumQuantity,
       list_order: merged.listOrder,
       pickup_only: merged.pickupOnly,
     };
+    // Sent only when changed, so saving still works on a database without these columns
+    if ('isAvailable' in edited) updates.is_available = merged.isAvailable;
+    if ('flavor' in edited) updates.flavor_id = merged.flavor?.id ?? null;
 
     try {
       setSavingStates((prev) => ({ ...prev, [id]: true }));
@@ -151,13 +155,18 @@ const AdminItemVariants = ({ variants }: AdminItemVariantsProps) => {
                   />
                 ) : (
                   <>
-                    <h3 className="text-base font-medium text-slate-700">{variant.name}</h3>
+                    <h3 className="text-base font-medium text-slate-700">{getVariantName(variant)}</h3>
                     <p className="text-sm text-slate-600">{variant.description}</p>
                     <p className="text-sm text-slate-700 font-semibold">
                       ${variant.price.toFixed(2)}
                       {variant.pickupOnly && (
                         <span className="ml-2 text-xs bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded">
                           Pickup Only
+                        </span>
+                      )}
+                      {variant.isAvailable === false && (
+                        <span className="ml-2 text-xs bg-red-100 text-red-800 px-2 py-0.5 rounded">
+                          Sold Out
                         </span>
                       )}
                     </p>

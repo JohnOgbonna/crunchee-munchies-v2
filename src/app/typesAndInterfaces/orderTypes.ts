@@ -34,7 +34,6 @@ export type item = {
     name: string;
     description: string;
     size_variants?: itemSizeVariation[];
-    flavor_variant?: string;
     mostPopular?: boolean;
     heroImage: string;
     listOrder?: number;
@@ -42,10 +41,18 @@ export type item = {
     allowDelete?: boolean
 };
 
+export type itemFlavor = {
+    id: string,         // Example: 'coconut'
+    name: string,       // Example: 'Coconut'
+    listOrder?: number
+}
+
+// One thing a customer can buy: a size, in one flavor if the item has flavors
 export type itemSizeVariation = {
     parentId: itemId
     id: string,
     name: string,
+    flavor?: itemFlavor,
     price: number,
     description: string,
     type: itemTypes,
@@ -56,6 +63,7 @@ export type itemSizeVariation = {
     bundleSize?: number,
     listOrder?: number,
     pickupOnly?: boolean,
+    isAvailable?: boolean, // false when sold out
     allowDelete?: boolean
 }
 
@@ -91,7 +99,6 @@ export interface sendOrder {
     type: itemTypes,
     name: string,
     description: string
-    flavor_variant?: string,
     mostPopular?: boolean,
     heroImage: string,
     listOrder?: number,
@@ -101,7 +108,8 @@ export interface sendOrder {
 export interface sendOrderVariations {
     [variantId: string]: {
         quantity: number;
-        name: string;
+        name: string; // includes the flavor, e.g. "Coconut, 750g"
+        flavor?: string;
         id: string;
         price: number;
         description: string,
@@ -204,10 +212,12 @@ export interface ItemVariantUpdate {
     name: string;
     description: string;
     price: number;
-    bundleSize?: number;
+    bundle_size?: number;
     savings?: number;
     minimum_quantity?: number;
     maximum_quantity?: number;
     list_order?: number;
     pickup_only?: boolean;
+    is_available?: boolean;
+    flavor_id?: string | null;
 }
