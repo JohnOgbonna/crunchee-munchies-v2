@@ -1,6 +1,6 @@
 import { submitOrder } from "@/app/actions/submitOrder";
 import { getVariantName } from "@/app/lib/variants";
-import { item, itemId, itemSizeVariation, Orders, sendOrder, sendOrderVariations } from "@/app/typesAndInterfaces/orderTypes";
+import { item, itemId, itemSizeVariation, Orders } from "@/app/typesAndInterfaces/orderTypes";
 import { FormDataType } from "@/app/data/customerFields";
 
 
@@ -31,10 +31,6 @@ export const handleOrderSubmission = async (
         return;
     }
 
-    // Deconstruct selected item
-    const { id, type, name, description, heroImage, listOrder } = selectedItem;
-    const variations: sendOrderVariations = {};
-
     if (!selectedItem.size_variants) {
         toast("No variants found for this item.", { error: true });
         setLoading(false);
@@ -62,39 +58,16 @@ export const handleOrderSubmission = async (
         return;
     }
 
-    // Create variations of size variants
-    selectedItem.size_variants.forEach((variant: itemSizeVariation) => {
-        if (selectedOrder.variations[variant.id]) {
-            variations[variant.id] = {
-                quantity: selectedOrder.variations[variant.id].quantity,
-                name: getVariantName(variant), // emails show this, so it has to say which flavor
-                flavor: variant.flavor?.name,
-                id: variant.id,
-                price: variant.price,
-                description: variant.description,
-                type: variant.type,
-                minimumQuantity: variant.minimumQuantity,
-                maximumQuantity: variant.maximumQuantity,
-                url: variant.url,
-                savings: variant.savings,
-                bundleSize: variant.bundleSize,
-                listOrder: variant.listOrder
-            };
-        }
+    // Only what was chosen and how many. The server works out the prices itself.
+    const quantities: Record<string, number> = {};
+    let expectedTotal = 0;
+    Object.values(selectedSizeVariants).forEach(({ id, price }) => {
+        quantities[id] = selectedOrder.variations[id].quantity;
+        expectedTotal += price * quantities[id];
     });
 
-    const order: sendOrder = {
-        id,
-        type,
-        name,
-        description,
-        heroImage,
-        listOrder,
-        variations
-    };
-
     try {
-        const response = await submitOrder(data, order);
+        const response = await submitOrder(data, { itemId: selectedItem.id, quantities, expectedTotal });
 
         if (response?.error) {
             toast(`Order failed: ${response.error}`, { error: true });

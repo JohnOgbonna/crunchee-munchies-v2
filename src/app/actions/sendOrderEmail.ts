@@ -1,5 +1,5 @@
-"use server";
-
+// Called by submitOrder once the order is checked. Don't add "use server" here: that would let
+// anyone's browser call this directly and skip those checks.
 import { FormDataType } from "../data/customerFields";
 import { sendOrder } from "../typesAndInterfaces/orderTypes";
 

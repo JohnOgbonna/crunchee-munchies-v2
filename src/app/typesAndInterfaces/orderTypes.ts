@@ -94,6 +94,13 @@ export interface Orders extends Record<itemId, {
 }> {
 }
 
+// What the browser sends to place an order. The server looks up everything else.
+export interface orderRequest {
+    itemId: string;
+    quantities: Record<string, number>; // by variant id
+    expectedTotal: number; // what the customer saw, so a price change is never a surprise
+}
+
 export interface sendOrder {
     id: itemId
     type: itemTypes,

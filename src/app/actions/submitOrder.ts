@@ -4,23 +4,18 @@ import { generateOrderId } from "./functions";
 import { saveOrderToDatabase } from "./saveOrderToDatabase";
 import { sendOrderEmail } from "./sendOrderEmail";
 import { FormDataType, formSchema } from "../data/customerFields";
-import { sendOrder } from "../typesAndInterfaces/orderTypes";
+import { buildOrder } from "../lib/buildOrder";
+import { orderRequest } from "../typesAndInterfaces/orderTypes";
 
-export async function submitOrder(customer: FormDataType, order: sendOrder) {
+export async function submitOrder(customer: FormDataType, request: orderRequest) {
     try {
-        if (!order || Object.keys(order).length === 0) {
-            throw new Error("No order found.");
-        }
-
-        if (!order.variations || Object.keys(order.variations).length === 0) {
-            throw new Error("Order must contain at least one variation.");
-        }
-
         // The browser's checks can be skipped, so check the details again here
         const checkedCustomer = formSchema.safeParse(customer);
         if (!checkedCustomer.success) {
             throw new Error(checkedCustomer.error.issues[0].message);
         }
+
+        const order = await buildOrder(request, !!checkedCustomer.data.needsDelivery);
 
         // 🔹 Generate Order ID first
         const orderId = generateOrderId();
