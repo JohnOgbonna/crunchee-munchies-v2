@@ -31,7 +31,8 @@ export async function fetchItemsFromDB(): Promise<Record<string, item>> {
             savings: variant.savings || undefined,
             bundleSize: variant.bundle_size || undefined,
             listOrder: variant.list_order || undefined,
-            pickupOnly: variant.pickup_only
+            pickupOnly: variant.pickup_only,
+            allowDelete: variant.allow_delete
         }));
         formattedItems[dbItem.id] = {
             id: dbItem.id,
@@ -46,6 +47,7 @@ export async function fetchItemsFromDB(): Promise<Record<string, item>> {
     });
 
     return formattedItems;
+    
 }
 
 // Revalidate cache every X minutes

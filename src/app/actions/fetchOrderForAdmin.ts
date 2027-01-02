@@ -1,9 +1,8 @@
 "use server";
 
 import { createClient } from "@supabase/supabase-js";
-import { Orders } from "../typesAndInterfaces/orderTypes";
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL as string;
+const supabaseUrl = process.env.SUPABASE_URL as string;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY as string;
 const supabase = createClient(supabaseUrl, supabaseServiceKey);
 

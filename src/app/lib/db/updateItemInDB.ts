@@ -7,10 +7,15 @@ export const updateItemInDb = async (
   itemId: string,
   updates: Partial<{ name: string; description: string; heroImage: string; }>
 ) => {
+  const formattedUpdates = {
+    name: updates.name,
+    description: updates.description,
+    hero_image: updates.heroImage,
+  }
   const { error } = await secureSupabase
     .from('items')
     .update({
-      ...updates,
+      ...formattedUpdates,
       last_modified: new Date().toISOString(),
     })
     .eq('id', itemId);

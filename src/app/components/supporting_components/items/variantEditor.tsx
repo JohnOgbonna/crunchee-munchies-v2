@@ -13,9 +13,10 @@ type Props = {
     ) => void;
     onSave: (id: string) => void;
     onCancel: (id: string) => void;
+    onDelete: (id: string) => void; // ✅ new prop
 };
 
-const VariantEditor = ({ variant, onChange, onSave, onCancel }: Props) => {
+const VariantEditor = ({ variant, onChange, onSave, onCancel, onDelete }: Props) => {
     const handleChange = (field: keyof itemSizeVariation) => (
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
     ) => {
@@ -88,6 +89,14 @@ const VariantEditor = ({ variant, onChange, onSave, onCancel }: Props) => {
                 >
                     Cancel
                 </button>
+                {variant.allowDelete && ( // ✅ only show if deletable
+                    <button
+                        className="text-xs text-white bg-red-600 hover:bg-red-700 px-3 py-1 rounded"
+                        onClick={() => onDelete(variant.id)}
+                    >
+                        Delete
+                    </button>
+                )}
             </div>
         </div>
     );

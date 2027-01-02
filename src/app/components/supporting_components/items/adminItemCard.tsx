@@ -1,6 +1,5 @@
 //components/supporting_components/items/adminItemCard.tsx
 import { motion, AnimatePresence } from 'framer-motion';
-import Image from 'next/image';
 import { item } from '@/app/typesAndInterfaces/orderTypes';
 import AdminItemVariants from './adminItemVariants';
 import { useState } from 'react';

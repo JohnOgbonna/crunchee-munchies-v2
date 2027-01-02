@@ -1,4 +1,6 @@
-import { useState } from 'react';
+// components/supporting_components/items/adminImageEditor.tsx
+
+import { useState, useRef } from 'react';
 import Image from 'next/image';
 import imageCompression from 'browser-image-compression';
 import { toast } from 'sonner';
@@ -18,10 +20,17 @@ const AdminItemImageEditor = ({
 }: AdminItemImageEditorProps) => {
   const [preview, setPreview] = useState(currentImageUrl);
   const [isUploading, setIsUploading] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const handleImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      toast.error('Only image files are allowed.');
+      // Optionally reset input so user can try again
+      if (inputRef.current) inputRef.current.value = '';
+      return;
+    }
 
     try {
       setIsUploading(true);
@@ -32,25 +41,34 @@ const AdminItemImageEditor = ({
       };
       const compressedFile = await imageCompression(file, options);
 
-      const ext = file.name.split('.').pop();
-      const fileName = `${itemId}.${ext}`;
+      // Force consistent extension (e.g., always png)
+      const fileName = `${itemId}.png`;
 
-      const res = await fetch(`/api/getUploadUrl?fileName=${fileName}&type=${file.type}`);
+      // Request signed upload URL and public URL
+      const res = await fetch(`/api/getUploadUrl?fileName=${fileName}&type=${compressedFile.type}`);
+      if (!res.ok) throw new Error(`Failed to get upload URL: ${res.statusText}`);
+
       const { uploadUrl, publicUrl } = await res.json();
 
+      if (!uploadUrl || !publicUrl) throw new Error('Upload URL or public URL missing in response');
+
+      // Upload compressed file to S3
       await fetch(uploadUrl, {
         method: 'PUT',
-        headers: { 'Content-Type': file.type },
+        headers: { 'Content-Type': compressedFile.type },
         body: compressedFile,
       });
 
-      setPreview(publicUrl);
+      // Update preview with cache buster
+      setPreview(publicUrl + '?t=' + Date.now());
       onImageUploadSuccess(publicUrl);
       toast.success('Image uploaded successfully!');
     } catch (error: any) {
-      toast.error(`Image upload failed: ${error.message}`);
+      toast.error(`Image upload failed: ${error?.message ?? 'Unknown error'}`);
     } finally {
       setIsUploading(false);
+      // Reset input so same file can be uploaded again
+      if (inputRef.current) inputRef.current.value = '';
     }
   };
 
@@ -71,9 +89,20 @@ const AdminItemImageEditor = ({
       )}
 
       {isEditing && (
-        <label className="text-sm font-semibold text-blue-600 cursor-pointer underline">
+        <label
+          className={`text-sm font-semibold text-blue-600 cursor-pointer underline ${isUploading ? 'pointer-events-none opacity-50' : ''
+            }`}
+          aria-busy={isUploading}
+        >
           {isUploading ? 'Uploading...' : 'Change Image'}
-          <input type="file" accept="image/*" onChange={handleImageChange} hidden />
+          <input
+            ref={inputRef}
+            type="file"
+            accept="image/*"
+            onChange={handleImageChange}
+            disabled={isUploading}
+            hidden
+          />
         </label>
       )}
     </div>

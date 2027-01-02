@@ -1,16 +1,13 @@
 //components/supporting_components/items/adminItemVariants.tsx
 'use client';
 
-'use client';
-
 import { itemSizeVariation } from '@/app/typesAndInterfaces/orderTypes';
 import Image from 'next/image';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import VariantEditor from './variantEditor';
-import { updateItemVariantInDb } from '@/app/lib/db/updateItemVariantInDatabase'; // ✅ Import your server action
+import { deleteItemVariationFromDb, updateItemVariantInDb } from '@/app/lib/db/updateItemVariantInDatabase';
 import { toast } from 'sonner';
 import { ItemVariantUpdate } from '@/app/typesAndInterfaces/orderTypes';
-import { set } from 'zod';
 
 type AdminItemVariantsProps = {
   variants: itemSizeVariation[] | null | undefined;
@@ -19,16 +16,21 @@ type AdminItemVariantsProps = {
 const AdminItemVariants = ({ variants }: AdminItemVariantsProps) => {
   const [editStates, setEditStates] = useState<Record<string, boolean>>({});
   const [editedVariants, setEditedVariants] = useState<Record<string, Partial<itemSizeVariation>>>({});
-  const [_savingStates, setSavingStates] = useState<Record<string, boolean>>({});
+  const [savingStates, setSavingStates] = useState<Record<string, boolean>>({});
   const [variantList, setVariantList] = useState<itemSizeVariation[]>(() => variants || []);
 
-  if (!variants || variants.length === 0) {
+  // Keep local variantList in sync if props change
+  useEffect(() => {
+    setVariantList(variants || []);
+  }, [variants]);
+
+  if (!variantList || variantList.length === 0) {
     return <p className="text-sm text-slate-500 italic">No variants available.</p>;
   }
 
   const sortedVariants = useMemo(
     () => [...variantList].sort((a, b) => (a.listOrder || 0) - (b.listOrder || 0)),
-    [variants, variantList]
+    [variantList]
   );
 
   const toggleEdit = (id: string) => {
@@ -58,9 +60,10 @@ const AdminItemVariants = ({ variants }: AdminItemVariantsProps) => {
   const handleCancel = (id: string) => {
     toggleEdit(id);
   };
+
   const handleSave = async (id: string) => {
     const edited = editedVariants[id];
-    const original = sortedVariants.find(v => v.id === id);
+    const original = variantList.find((v) => v.id === id);
 
     if (!edited || !original) {
       toggleEdit(id);
@@ -83,20 +86,32 @@ const AdminItemVariants = ({ variants }: AdminItemVariantsProps) => {
     };
 
     try {
-      setSavingStates(prev => ({ ...prev, [id]: true }));
+      setSavingStates((prev) => ({ ...prev, [id]: true }));
       await updateItemVariantInDb(id, updates);
 
-      setVariantList(prev => prev.map(v => v.id === id ? merged : v));
+      setVariantList((prev) => prev.map((v) => (v.id === id ? merged : v)));
       toast.success(`Variant ${updates.name || id} saved successfully!`);
       toggleEdit(id);
     } catch (err) {
       console.error('Error saving variant:', err);
       toast.error(`Failed to save ${updates.name || 'variant'}`);
     } finally {
-      setSavingStates(prev => ({ ...prev, [id]: false }));
+      setSavingStates((prev) => ({ ...prev, [id]: false }));
     }
   };
 
+  const handleDelete = async (id: string) => {
+    if (!confirm('Are you sure you want to delete this variant?')) return;
+
+    try {
+      await deleteItemVariationFromDb(id);
+      setVariantList((prev) => prev.filter((v) => v.id !== id));
+      toast.success('Variant deleted successfully');
+    } catch (error) {
+      console.error('Failed to delete variant:', error);
+      toast.error('Failed to delete variant');
+    }
+  };
 
   return (
     <div className="flex flex-col md:flex-row md:flex-wrap gap-4">
@@ -132,6 +147,7 @@ const AdminItemVariants = ({ variants }: AdminItemVariantsProps) => {
                     variant={variant}
                     onSave={handleSave}
                     onCancel={handleCancel}
+                    onDelete={handleDelete}
                   />
                 ) : (
                   <>
@@ -151,6 +167,16 @@ const AdminItemVariants = ({ variants }: AdminItemVariantsProps) => {
                     >
                       Edit Variant
                     </button>
+
+                    <button
+                      disabled={variant.allowDelete === false}
+                      onClick={() => handleDelete(variant.id)}
+                      className={`text-xs mt-1 px-2 py-1 rounded ${
+                        variant.allowDelete === false ? 'text-gray-400 cursor-not-allowed' : 'text-red-600 hover:underline'
+                      }`}
+                    >
+                      Delete
+                    </button>
                   </>
                 )}
               </div>
@@ -163,3 +189,4 @@ const AdminItemVariants = ({ variants }: AdminItemVariantsProps) => {
 };
 
 export default AdminItemVariants;
+

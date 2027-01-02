@@ -4,7 +4,7 @@ export enum itemTypes {
     chinChin = 'chin-chhin',
     buns = 'buns',
     puffPuff = 'puff-puff',
-    meat_pie_fish_roll = 'meat-pies-and-fish-rolls',
+    meat_pie_fish_roll = 'busy_bee',
 }
 export type itemType = {
     id: number;
@@ -56,6 +56,7 @@ export type itemSizeVariation = {
     bundleSize?: number,
     listOrder?: number,
     pickupOnly?: boolean,
+    allowDelete?: boolean
 }
 
 export interface featuredItem {
