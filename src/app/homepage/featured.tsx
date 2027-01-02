@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Reveal from "../components/supporting_components/reveal";
 import ItemImage from "../components/supporting_components/shop/itemImage";
 import { homeContent } from "../data/homeContent";
 import { getCachedItems } from "../lib/fetchItems";
@@ -14,7 +15,7 @@ const ProductCard = ({ item, large }: { item: item; large: boolean }) => {
     return (
         <Link
             href={`/shop/${item.id}${variant ? `?variant=${variant.id}` : ""}`}
-            className={`group flex flex-col rounded-2xl overflow-hidden transition-colors ${large ? "col-span-2 bg-apricot md:flex-row md:items-center" : "bg-sand hover:bg-peach"}`}
+            className={`group h-full flex flex-col rounded-2xl overflow-hidden transition-colors ${large ? "bg-apricot md:flex-row md:items-center" : "bg-sand hover:bg-peach"}`}
         >
             <div className={`p-4 md:p-6 ${large ? "md:w-1/2 md:order-2" : ""}`}>
                 <ItemImage
@@ -45,12 +46,16 @@ export default async function Featured() {
 
     return (
         <section className="px-5 py-14 md:px-8 md:py-20 max-w-[1200px] mx-auto">
-            <div className="flex items-baseline justify-between gap-4 mb-6 md:mb-8">
+            <Reveal y={24} className="flex items-baseline justify-between gap-4 mb-6 md:mb-8">
                 <h2 className="font-extrabold tracking-tight text-navy text-3xl md:text-4xl">{title}</h2>
                 <Link href={link.href} className="flex-none font-semibold text-navy underline underline-offset-4 hover:text-toast">{link.label}</Link>
-            </div>
+            </Reveal>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5">
-                {items.map((item, index) => <ProductCard key={item.id} item={item} large={index === 0} />)}
+                {items.map((item, index) => (
+                    <Reveal key={item.id} y={50} order={index} lift className={index === 0 ? "col-span-2" : ""}>
+                        <ProductCard item={item} large={index === 0} />
+                    </Reveal>
+                ))}
             </div>
         </section>
     );
