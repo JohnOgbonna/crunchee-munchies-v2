@@ -1,24 +1,23 @@
-import { Dispatch, SetStateAction } from "react"
+import { forwardRef } from "react";
 
-interface hamburgerMenuProps {
-    actionSet?: Dispatch<SetStateAction<boolean>>
-    actionState?: boolean
+interface HamburgerMenuProps {
+    isOpen: boolean;
+    menuId: string;
+    onClick: () => void;
 }
 
-export default function HamburgerMenu(props: hamburgerMenuProps) {
-    const { actionSet, actionState } = props
+const line = "absolute left-0 w-full h-0.5 rounded-full bg-current transition-all duration-300";
 
-    function onClickFunction() {
-        if (actionState!==undefined && actionSet) {
-            actionSet(!actionState)
-        }
-    }
-    return (
-        <svg width="24" id="hamburger" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-            className={`md:hidden cursor-pointer ml-4`}
-            onClick={() => onClickFunction()}>
-            <line x1="3" y1="12" x2="21" y2="12" />
-            <line x1="3" y1="6" x2="21" y2="6" />
-            <line x1="3" y1="18" x2="21" y2="18" />
-        </svg>)
-}
+// Three lines that fold into an X while the menu is open
+const HamburgerMenu = forwardRef<HTMLButtonElement, HamburgerMenuProps>(({ isOpen, menuId, onClick }, ref) => (
+    <button ref={ref} type="button" onClick={onClick} aria-label={isOpen ? "Close menu" : "Open menu"} aria-expanded={isOpen} aria-controls={menuId} className="md:hidden p-2.5">
+        <span className="relative block w-6 h-6" aria-hidden="true">
+            <span className={`${line} ${isOpen ? "top-[11px] rotate-45" : "top-[5px]"}`} />
+            <span className={`${line} top-[11px] ${isOpen ? "opacity-0" : ""}`} />
+            <span className={`${line} ${isOpen ? "top-[11px] -rotate-45" : "top-[17px]"}`} />
+        </span>
+    </button>
+));
+HamburgerMenu.displayName = "HamburgerMenu";
+
+export default HamburgerMenu;

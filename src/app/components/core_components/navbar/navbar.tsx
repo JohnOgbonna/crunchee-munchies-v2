@@ -1,159 +1,105 @@
 "use client";
 
-import { Suspense, useMemo } from "react";
-import { navSections, adminNavSections, NavSubsection, NavSubsections } from "@/app/data/structures";
-import { useState, useEffect } from "react";
-import ShoppingCart from "../../supporting_components/icons/shoppingCart";
-import HamburgerMenu from "../../supporting_components/icons/hamburgerMenu";
-import OrderPanel from "../../supporting_components/shop/orderPanel";
+import { FocusEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { MobileSubsections, DesktopSubsections } from "../../supporting_components/navBar/navSubsections";
-import CloseIcon from "../../supporting_components/icons/close";
-import { motion } from "framer-motion";
-import { delayedFadeInAnimationVariants } from "@/app/data/ui";
+import { usePathname } from "next/navigation";
+import { navSections, adminNavSections } from "@/app/data/structures";
+import { siteInfo } from "@/app/data/siteInfo";
 import { getCachedItems } from "@/app/lib/fetchItems";
 import { item } from "@/app/typesAndInterfaces/orderTypes";
-import { usePathname } from "next/navigation";
+import ShoppingCart from "../../supporting_components/icons/shoppingCart";
+import HamburgerMenu from "../../supporting_components/icons/hamburgerMenu";
+import DesktopLinks from "../../supporting_components/navBar/desktopLinks";
+import MobileMenu from "../../supporting_components/navBar/mobileMenu";
+import { MotionSettings } from "../../supporting_components/reveal";
+import OrderPanel from "../../supporting_components/shop/orderPanel";
 
+const MENU_ID = "mobile-menu";
 
-function NavbarComponent() {
+function NavbarComponent({ pathname }: { pathname: string }) {
     const [isOpen, setIsOpen] = useState(false);
-    const [expandedSection, setExpandedSection] = useState<string | null>(null);
-    const [hoveredSection, setHoveredSection] = useState<string | null>(null);
     const [isCartOpen, setIsCartOpen] = useState(false);
     const [items, setItems] = useState<Record<string, item> | undefined>(undefined);
-    const pathname = usePathname();
+    const menuButtonRef = useRef<HTMLButtonElement>(null);
     const isAdminPath = pathname.startsWith("/admin");
 
     useEffect(() => {
-        if (!isAdminPath) {
-            const fetchItems = async () => {
-                try {
-                    const cachedItems = await getCachedItems();
-                    setItems(cachedItems);
-                } catch (error) {
-                    console.error("Failed to fetch items for navbar:", error);
-                }
-            };
-            fetchItems();
-        }
+        if (isAdminPath) return;
+        getCachedItems()
+            .then(setItems)
+            .catch((error) => console.error("Failed to fetch items for navbar:", error));
     }, [isAdminPath]);
 
-    const navSubsections = useMemo(() => {
-        const updatedSubsections: NavSubsections = { shop: {} };
-        if (!items) return updatedSubsections;
-        Object.values(items).forEach((item) => {
-            updatedSubsections.shop[item.id] = { link: `shop/${item.id}`, name: item.name };
-        });
-        return updatedSubsections;
-    }, [items]);
+    const products = useMemo(
+        () => Object.values(items ?? {}).sort((a, b) => (a.listOrder ?? Infinity) - (b.listOrder ?? Infinity)),
+        [items]
+    );
 
-    const sections = isAdminPath ? adminNavSections : navSections;
+    const links = Object.entries(isAdminPath ? adminNavSections : navSections).map(([key, label]) => ({
+        href: isAdminPath ? `/admin/${key}` : `/${key}`,
+        label,
+        products: key === "shop" ? products : [],
+    }));
 
-    const toggleSubsections = (section: string) => {
-        setExpandedSection(expandedSection === section ? null : section);
+    const closeMenu = useCallback(() => setIsOpen(false), []);
+
+    // Listens on the whole page because Safari doesn't focus a button when it's clicked
+    useEffect(() => {
+        if (!isOpen) return;
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key !== "Escape") return;
+            closeMenu();
+            menuButtonRef.current?.focus();
+        };
+        document.addEventListener("keydown", handleKeyDown);
+        return () => document.removeEventListener("keydown", handleKeyDown);
+    }, [isOpen, closeMenu]);
+
+    // Tabbing past the end of the menu closes it, so focus never lands on the page hidden behind
+    const handleBlur = (event: FocusEvent<HTMLElement>) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) closeMenu();
     };
 
     return (
-        <motion.nav className="md:bg-peach text-slate-700 z-20 md:z-10 md:p-1 sticky top-0"
-            initial={{ y: -100, opacity: .75 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{
-                y: { duration: 0.3, ease: 'easeOut', delay: 0.25 },
-                opacity: { duration: 0.8, delay: 0.8 },
-            }}
-        >
-            <div className="md:flex md:justify-between max-w-[1440px] mx-auto">
-                <div className="flex justify-between bg-peach p-2 max-w-[1400px]">
-                    <Link href={isAdminPath ? "/admin" : "/"}>
-                        <h1 className="font-bold cursor-pointer hover:underline text-[1.2rem] hover:scale-105 transition-all ease-in-out">
-                            {isAdminPath ? "Admin" : "Crunchee Munchies"}
-                        </h1>
-                    </Link>
-                    <div className="flex items-center">
-                        {!isAdminPath && (
-                            <ShoppingCart isCartOpen={isCartOpen} setIsCartOpen={setIsCartOpen} hideOnMd={true} />
-                        )}
-                        <HamburgerMenu actionState={isOpen} actionSet={setIsOpen} />
-                    </div>
-                </div>
-
-                {isOpen && <div className="absolute inset-0 bg-black bg-opacity-50 md:hidden" onClick={() => setIsOpen(false)}></div>}
-
-                <ul className={`
-                    flex flex-col z-30 md:z-10 items-stretch gap-2 p-2 bg-peach fixed top-0 right-0 h-full transition-transform duration-700 md:static md:flex-row md:gap-4 md:items-center md:text-[.9rem]
-                    ${isOpen ? ' w-[320px] translate-x-0 ' : 'translate-x-full'} md:w-auto md:min-w-0 md:translate-x-0
-                `}>
-                    <li onClick={() => setIsOpen(false)} className="absolute top-2 right-2 cursor-pointer md:hidden">
-                        <CloseIcon className="md:hidden" size={28} />
-                    </li>
-
-                    {Object.entries(sections).map(([key, value], index) => (
-                        <motion.li key={key} className="cursor-pointer text-lg md:text-base relative group md:inline-block"
-                            onMouseEnter={() => setHoveredSection(key)}
-                            onMouseLeave={() => setHoveredSection(null)}
-                            variants={delayedFadeInAnimationVariants}
-                            initial="initial"
-                            whileInView="animate"
-                            custom={index}
-                            viewport={{ once: true }}
+        <MotionSettings>
+            <header className="sticky top-0 z-20 text-navy" onBlur={handleBlur}>
+                <nav aria-label="Main" className="relative z-10 bg-peach border-b border-navy/10">
+                    <div className="h-16 px-5 md:px-8 max-w-[1200px] mx-auto flex items-center justify-between gap-4">
+                        <Link
+                            href={isAdminPath ? "/admin" : "/"}
+                            onClick={closeMenu}
+                            className="text-xl md:text-[1.4rem] font-extrabold tracking-tight whitespace-nowrap hover:text-toast transition-colors"
                         >
-                            <div className="flex items-center md:w-auto" onClick={() => setIsOpen(false)}>
-                                <Link href={`/${isAdminPath ? `admin/${key}` : key}`} className="text-[1.3rem] md:text-[1rem] hover:underline hover:scale-105 transition-all ease-in-out">
-                                    {value}
-                                </Link>
-                                {!isAdminPath && navSubsections?.[key] && (
-                                    <svg
-                                        width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-                                        className={`ml-2 transition-transform duration-300 md:hidden ${expandedSection === key ? 'rotate-180' : 'rotate-0'}`}
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            toggleSubsections(key);
-                                        }}
-                                    >
-                                        <polyline points="6 9 12 15 18 9" />
-                                    </svg>
-                                )}
-                            </div>
-
+                            {isAdminPath ? "Admin" : siteInfo.name}
+                        </Link>
+                        <div className="flex items-center gap-1 md:gap-3 -mr-2.5 md:mr-0">
+                            <DesktopLinks links={links} pathname={pathname} />
                             {!isAdminPath && (
-                                <>
-                                    <MobileSubsections
-                                        sectionKey={key}
-                                        subsections={navSubsections?.[key] as NavSubsection}
-                                        isExpanded={expandedSection === key}
-                                        onClose={() => setIsOpen(false)}
-                                    />
-                                    <DesktopSubsections
-                                        sectionKey={key}
-                                        subsections={navSubsections?.[key] as NavSubsection}
-                                        isHovered={hoveredSection === key}
-                                    />
-                                </>
+                                <ShoppingCart onClick={() => {
+                                    closeMenu();
+                                    setIsCartOpen(true);
+                                }} />
                             )}
-                        </motion.li>
-                    ))}
-                    {!isAdminPath && (
-                        <li className="md:mr-2 lg:mr-4 sm:hidden">
-                            <ShoppingCart isCartOpen={isCartOpen} setIsCartOpen={setIsCartOpen} hideOnSm={true} />
-                        </li>
-                    )}
-                </ul>
-            </div>
+                            <HamburgerMenu ref={menuButtonRef} isOpen={isOpen} menuId={MENU_ID} onClick={() => setIsOpen(!isOpen)} />
+                        </div>
+                    </div>
+                </nav>
 
-            {!isAdminPath && (
-                <OrderPanel isCartOpen={isCartOpen} setIsCartOpen={setIsCartOpen} items={items} />
-            )}
-        </motion.nav>
+                <AnimatePresence>
+                    {isOpen && <MobileMenu id={MENU_ID} links={links} pathname={pathname} showSocials={!isAdminPath} onClose={closeMenu} />}
+                </AnimatePresence>
+
+                {!isAdminPath && (
+                    <OrderPanel isCartOpen={isCartOpen} setIsCartOpen={setIsCartOpen} items={items} />
+                )}
+            </header>
+        </MotionSettings>
     );
 }
 
 export default function Navbar() {
     const pathname = usePathname();
     const isCheckingOrder = pathname.startsWith("/orders");
-    return !isCheckingOrder && (
-        <Suspense fallback={<div>Loading...</div>}>
-            <NavbarComponent />
-        </Suspense>
-    );
+    return !isCheckingOrder && <NavbarComponent pathname={pathname} />;
 }

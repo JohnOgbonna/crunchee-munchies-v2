@@ -6,10 +6,11 @@ import { item } from "@/app/typesAndInterfaces/orderTypes";
 interface ItemImageProps {
     item: item;
     className?: string;
+    sizes?: string; // how wide it's shown, so small pictures download small files
 }
 
 // Shows the item's main picture. If it can't be loaded, tries the item's other photos.
-const ItemImage = ({ item, className }: ItemImageProps) => {
+const ItemImage = ({ item, className, sizes = "100vw" }: ItemImageProps) => {
     const [failedCount, setFailedCount] = useState(0);
 
     const sources = [item.heroImage, ...(item.size_variants ?? []).map(({ url }) => url)]
@@ -27,7 +28,7 @@ const ItemImage = ({ item, className }: ItemImageProps) => {
             className={className}
             width={0}
             height={0}
-            sizes="100vw"
+            sizes={sizes}
             onError={() => setFailedCount((count) => count + 1)}
         />
     );
