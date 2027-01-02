@@ -55,7 +55,7 @@ function NavbarComponent() {
     };
 
     return (
-        <motion.nav className="md:bg-orange-200 text-slate-700 z-20 md:z-10 md:p-1 sticky top-0"
+        <motion.nav className="md:bg-peach text-slate-700 z-20 md:z-10 md:p-1 sticky top-0"
             initial={{ y: -100, opacity: .75 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{
@@ -64,7 +64,7 @@ function NavbarComponent() {
             }}
         >
             <div className="md:flex md:justify-between max-w-[1440px] mx-auto">
-                <div className="flex justify-between bg-orange-200 p-2 max-w-[1400px]">
+                <div className="flex justify-between bg-peach p-2 max-w-[1400px]">
                     <Link href={isAdminPath ? "/admin" : "/"}>
                         <h1 className="font-bold cursor-pointer hover:underline text-[1.2rem] hover:scale-105 transition-all ease-in-out">
                             {isAdminPath ? "Admin" : "Crunchee Munchies"}
@@ -81,7 +81,7 @@ function NavbarComponent() {
                 {isOpen && <div className="absolute inset-0 bg-black bg-opacity-50 md:hidden" onClick={() => setIsOpen(false)}></div>}
 
                 <ul className={`
-                    flex flex-col z-30 md:z-10 items-stretch gap-2 p-2 bg-orange-200 fixed top-0 right-0 h-full transition-transform duration-700 md:static md:flex-row md:gap-4 md:items-center md:text-[.9rem]
+                    flex flex-col z-30 md:z-10 items-stretch gap-2 p-2 bg-peach fixed top-0 right-0 h-full transition-transform duration-700 md:static md:flex-row md:gap-4 md:items-center md:text-[.9rem]
                     ${isOpen ? ' w-[320px] translate-x-0 ' : 'translate-x-full'} md:w-auto md:min-w-0 md:translate-x-0
                 `}>
                     <li onClick={() => setIsOpen(false)} className="absolute top-2 right-2 cursor-pointer md:hidden">

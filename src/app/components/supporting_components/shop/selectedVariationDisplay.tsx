@@ -86,12 +86,12 @@ const SelectedVariationDisplay: React.FC<SelectedVariationDisplayProps> = ({
         animate={{ opacity: 1, scale: 1, x: 0 }}
         exit={{ opacity: 0, scale: 0.95, x: 50 }}
         transition={{ duration: 0.5, ease: "easeInOut" }}
-        className="h-[400px] md:min-w-[200px] lg:min-w-[350px] flex items-center justify-center overflow-hidden"
+        className="h-[280px] md:h-[400px] md:min-w-[200px] lg:min-w-[350px] flex items-center justify-center overflow-hidden"
       >
         <Image
           src={selectedVariation.url as string}
           alt={selectedVariation.name}
-          className="w-full h-auto max-h-[400px] object-contain"
+          className="w-full h-auto max-h-[280px] md:max-h-[400px] object-contain"
           width={0}
           height={0}
           style={{}}
@@ -140,8 +140,8 @@ const SelectedVariationDisplay: React.FC<SelectedVariationDisplayProps> = ({
           </div>
           <button
             className={`mt-4 px-6 py-2 font-bold rounded-lg ${orderUpdated
-              ? "bg-blue-600 hover:bg-blue-700 text-white"
-              : "bg-gray-500 cursor-not-allowed"
+              ? "bg-slate-700 hover:bg-slate-800 text-white"
+              : "bg-gray-300 text-gray-600 cursor-not-allowed"
               }`}
             onClick={handleAddToOrder}
             disabled={!orderUpdated && !(initialQuantity === 0 && quantity > 0)}

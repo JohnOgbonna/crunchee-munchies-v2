@@ -27,6 +27,11 @@ const config: Config = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        sand: "#f7e7cc",
+        peach: "#fbdfbd",
+        apricot: "#f5c78e",
+        toast: "#934617",
+        navy: "#26344a",
       },
     },
   },

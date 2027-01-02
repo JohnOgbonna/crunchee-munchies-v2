@@ -50,7 +50,7 @@ const Confirmation: React.FC<ConfirmationProps> = ({ customerData, handleClose, 
                         </div>
                 }
                 <div className="flex justify-center mt-6">
-                    <button onClick={onClose} className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-800">
+                    <button onClick={onClose} className="bg-slate-700 text-white px-4 py-2 rounded hover:bg-slate-800">
                         Close
                     </button>
                 </div>

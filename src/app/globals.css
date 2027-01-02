@@ -5,6 +5,8 @@
 @font-face {
   font-family: 'Montserrat1';
   src: url('./tools/styles/fonts/Montserrat-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
 }
 
 :root {

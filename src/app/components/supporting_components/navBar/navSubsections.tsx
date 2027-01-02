@@ -36,7 +36,7 @@ export const DesktopSubsections: React.FC<SubsectionsProps> = ({
   return (
     subsections && Object.keys(subsections).length > 0 &&
     <ul
-      className={`hidden md:block absolute left-0 top-full bg-orange-200 shadow-lg rounded-md p-2 transition-all duration-300 ease-in-out ${isHovered
+      className={`hidden md:block absolute left-0 top-full bg-peach shadow-lg rounded-md p-2 transition-all duration-300 ease-in-out ${isHovered
           ? "opacity-100 visible scale-100 max-h-[400px]"
           : "opacity-0 invisible scale-95 max-h-0 p-0"
         }`}

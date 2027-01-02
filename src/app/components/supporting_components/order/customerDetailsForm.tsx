@@ -168,7 +168,7 @@ const CustomerDetailsForm = ({ item, items }: CustomerDetailsFormProps) => {
                 <p className="text-[14px] text-red-600 italic">Please note that this order is only available for pick up in North West Calgary.</p>
             }
 
-            <button type="submit" className="bg-blue-500 text-white p-2 rounded hover:bg-blue-600 sm:block sm:mx-auto">
+            <button type="submit" className="bg-slate-700 text-white p-2 rounded hover:bg-slate-800 sm:block sm:mx-auto">
                 Submit Order
             </button>
         </form>

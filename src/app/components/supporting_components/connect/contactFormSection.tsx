@@ -172,7 +172,7 @@ export default function ContactFormSection() {
 
                 <button
                     type="submit"
-                    className="bg-primary py-2 px-4 rounded-md hover:bg-opacity-90 text-white bg-blue-500"
+                    className="bg-primary py-2 px-4 rounded-md text-white bg-slate-700 hover:bg-slate-800"
                 >
                     Send Message
                 </button>

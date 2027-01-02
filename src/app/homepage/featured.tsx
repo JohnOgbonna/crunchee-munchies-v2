@@ -1,57 +1,54 @@
-'use client'
-import FeaturedSlideShow from "../components/supporting_components/feature_slideshow"
-import { chinChin750Group, chinChinBulkOrder } from "../data/images"
-import { useEffect, useState } from "react"
-import Link from "next/link"
+import Link from "next/link";
+import ItemImage from "../components/supporting_components/shop/itemImage";
+import { getCachedItems } from "../lib/fetchItems";
+import { getCheapestVariant, getPriceLabel } from "../lib/itemPrice";
+import { item } from "../typesAndInterfaces/orderTypes";
 
-import { featuredItem } from "../typesAndInterfaces/orderTypes"
-const featuredSections: featuredItem[] = [
-    {
-        name: 'New Products Available',
-        description: 'We have new products available; Meat pies and Fish Rolls! (Pickup only)',
-        link: '/shop/meat_pie_fish_roll?variant=mp-1',
-        image: 'https://cruncheemunchies.s3.us-west-2.amazonaws.com/busy-bee/meat-pie-fish-roll-hero.jpg'
-    },
-    {
-        name: 'Connect With Us',
-        description: 'Follow us on social media for updates, to learn more about us and to see what we\'re up to!',
-        link: '/connect', 
-        image: 'https://cruncheemunchies.s3.us-west-2.amazonaws.com/team/team-1.png'
-    },
-    {
-        name: 'Chin Chin',
-        description: 'A Staple African Snack. Perfected, Order Now!',
-        link: '/shop/chin_chin_standard?variant=ch-1-750',
-        image: chinChin750Group
-    },
-    {
-        name: 'Chin Chin Wholesale',
-        description: 'We sell in bulk! Ideal for resale or large events!',
-        link: '/shop/chin_chin_wholesale?variant=ch-by-kg',
-        image: chinChinBulkOrder
-    },
-]
-export default function Featured() {
-    const [featuredIndex, setFeaturedIndex] = useState<number>(0)
-
-    // Cycle through featured items every 8 seconds
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setFeaturedIndex((prev) => (prev + 1) % featuredSections.length)
-        }, 8000)
-        return () => clearInterval(interval)
-    }, [])
+const ProductCard = ({ item, large }: { item: item; large: boolean }) => {
+    const variant = getCheapestVariant(item);
+    const pickupOnly = !!item.size_variants?.length && item.size_variants.every((v) => v.pickupOnly);
 
     return (
-        <div>
-            <h2 className="font-bold text-[1.3rem] self-start md:text-[1.6rem] px-4">Featured</h2>
-            <div className="min-h-[550px] h-[70vh] rounded-lg md:max-h-[800px] mb-4 md:h-[50vh] justify-center p-4 flex flex-col items-center max-w-[1440px] mx-auto">
-                <div className=" w-full">
-                    <Link href={featuredSections[featuredIndex].link} className="block w-full">
-                        <FeaturedSlideShow sections={featuredSections} />
-                    </Link>
-                </div>
+        <Link
+            href={`/shop/${item.id}${variant ? `?variant=${variant.id}` : ""}`}
+            className={`group flex flex-col rounded-2xl overflow-hidden transition-colors ${large ? "col-span-2 bg-apricot md:flex-row md:items-center" : "bg-sand hover:bg-peach"}`}
+        >
+            <div className={`p-4 md:p-6 ${large ? "md:w-1/2 md:order-2" : ""}`}>
+                <ItemImage
+                    item={item}
+                    className={`w-full object-contain transition-transform duration-300 group-hover:scale-105 ${large ? "h-[220px] md:h-[300px]" : "h-[120px] md:h-[190px]"}`}
+                />
             </div>
-        </div>
+            <div className={`flex flex-col flex-1 px-4 pb-5 md:px-6 md:pb-6 ${large ? "md:w-1/2 md:pt-6" : ""}`}>
+                <h3 className={`font-bold text-navy leading-snug ${large ? "text-2xl md:text-3xl" : "text-base md:text-xl"}`}>{item.name}</h3>
+                {large && <p className="mt-2 leading-relaxed">{item.description}</p>}
+                <p className={`font-semibold mt-auto pt-2 ${large ? "text-lg" : "text-sm md:text-base"}`}>{getPriceLabel(item)}</p>
+                {pickupOnly && <p className="text-sm text-toast font-semibold">Pickup only</p>}
+            </div>
+        </Link>
+    );
+};
+
+export default async function Featured() {
+    let items: item[] = [];
+    try {
+        items = Object.values(await getCachedItems())
+            .sort((a, b) => (a.listOrder ?? Infinity) - (b.listOrder ?? Infinity));
+    } catch (error) {
+        // The rest of the home page should still show if products can't be loaded
+        console.error("Failed to load products for the home page:", error);
+    }
+    if (items.length === 0) return null;
+
+    return (
+        <section className="px-5 py-14 md:px-8 md:py-20 max-w-[1200px] mx-auto">
+            <div className="flex items-baseline justify-between gap-4 mb-6 md:mb-8">
+                <h2 className="font-extrabold tracking-tight text-navy text-3xl md:text-4xl">What we make</h2>
+                <Link href="/shop" className="flex-none font-semibold text-navy underline underline-offset-4 hover:text-toast">See all</Link>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5">
+                {items.map((item, index) => <ProductCard key={item.id} item={item} large={index === 0} />)}
+            </div>
+        </section>
     );
 }

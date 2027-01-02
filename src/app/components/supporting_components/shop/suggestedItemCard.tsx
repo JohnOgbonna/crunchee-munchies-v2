@@ -3,7 +3,7 @@ import { item } from "@/app/typesAndInterfaces/orderTypes";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { delayedFadeInAnimationVariants } from "@/app/data/ui";
-import Image from "next/image";
+import ItemImage from "./itemImage";
 
 interface SuggestedItemCardProps {
     item: item,
@@ -27,14 +27,9 @@ const SuggestedItemCard = ({ item, index }: SuggestedItemCardProps) => {
 
                     {/* Item Image */}
                     <div className="w-[90vw] max-h-[250px] max-w-[400px] min-w-[300px] md:w-[400px] lg:w-[400px] flex justify-center items-center">
-                        <Image
-                            src={item.heroImage}
-                            alt={item.name}
+                        <ItemImage
+                            item={item}
                             className="w-full max-w-[350px] max-h-full h-[200px]  object-contain rounded-lg md:max-h-[250px]"
-                            width={0}
-                            height={0}
-                            style={{ }}
-                            sizes="100vw"
                         />
                     </div>
                     {/* Overlay */}

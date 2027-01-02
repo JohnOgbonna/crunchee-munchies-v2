@@ -52,7 +52,7 @@ const ShopItems = ({ item, items }: { item: keyof typeof orders; items: Record<s
         </Link>
         <h2 className="text-2xl font-bold sm:text-center">{name}</h2>
       </div>
-      <p className="max-w-[600px] mx-auto mt-4 mb-8 p-2 bg-[#f5e3c5] rounded-lg border-[1px] shadow-md md:mb-10 lg:max-w-[750px]">{description}</p>
+      <p className="max-w-[600px] mx-auto mt-4 mb-4 p-2 bg-[#f5e3c5] rounded-lg border-[1px] shadow-md md:mb-10 lg:max-w-[750px]">{description}</p>
       <div className="md:flex md:items-center md:justify-center gap-4 items-start mx-auto ">
         <ItemVariationSelector itemId={id as itemId} variations={size_variants ?? []} selectedVariantId={selectedVariantId} />
         {selectedVariation && <SelectedVariationDisplay selectedVariation={selectedVariation} items={items}/>}
@@ -64,7 +64,7 @@ const ShopItems = ({ item, items }: { item: keyof typeof orders; items: Record<s
       </div>
       {Object.keys(orders).length > 0 && orders[item as keyof typeof orders] &&(
         <Link href={`/order?item=${id}`}>
-          <button className="fixed bottom-4 right-4 px-6 py-3 font-bold rounded-lg bg-blue-600 hover:bg-blue-700 text-white">
+          <button className="fixed bottom-4 right-4 px-6 py-3 font-bold rounded-lg bg-slate-700 hover:bg-slate-800 text-white">
             Complete Order
           </button>
         </Link>

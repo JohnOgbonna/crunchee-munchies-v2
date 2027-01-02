@@ -6,3 +6,4 @@ export const buns1 = 'https://cruncheemunchies.s3.us-west-2.amazonaws.com/chin-c
 export const possibleFlavors = 'https://cruncheemunchies.s3.us-west-2.amazonaws.com/chin-chin/possible-flavors.png'
 export const worldWideShipping = 'https://cruncheemunchies.s3.us-west-2.amazonaws.com/chin-chin/worldwide-shipping.png'
 export const chinChinGroup = 'https://cruncheemunchies.s3.us-west-2.amazonaws.com/chin-chin/chin-chin-group.png'
+export const teamPhoto = 'https://cruncheemunchies.s3.us-west-2.amazonaws.com/team/team-1.png'
