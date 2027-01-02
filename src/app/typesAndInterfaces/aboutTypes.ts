@@ -11,8 +11,8 @@ export interface HeroSection {
 export interface TopicItem {
   title: string;
   description: string;
-  link?: string;
-  image?: string;
+  link: string;
+  image: string;
 }
 
 export interface TopicSection {
@@ -30,6 +30,7 @@ export interface BasicListItem {
 export interface BasicListSection {
   title: string;
   type: "basicList";
+  layout: "columns" | "rows";
   description: string;
   endMessage: string;
   listItems: BasicListItem[];
@@ -39,6 +40,7 @@ export interface BasicQuoteSection {
   title: string;
   type: "basicQuote";
   description: string;
+  image: { src: string; alt: string };
 }
 
 export type AboutUsSection = 
@@ -49,13 +51,6 @@ export type AboutUsSection =
 
 export interface AboutUsContent {
   title: string;
+  closingLink: { label: string; href: string };
   sections: AboutUsSection[];
 }
-
-export interface Section {
-    type: 'hero' | 'topic' | 'basicList' | 'basicQuote';
-    title: string;
-    description: string;
-    image: string;
-    // Add other properties as needed
-  }

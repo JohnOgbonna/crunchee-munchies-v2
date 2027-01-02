@@ -1,7 +1,9 @@
 import { AboutUsContent } from "../typesAndInterfaces/aboutTypes";
+import { teamPhoto } from "./images";
 
 export const aboutUsContent: AboutUsContent = {
     title: "About Us",
+    closingLink: { label: "Shop now", href: "/shop" },
     sections: [
         {
             title: "Crunchee Munchies Chin-Chin",
@@ -12,6 +14,13 @@ export const aboutUsContent: AboutUsContent = {
             image: "https://cruncheemunchies.s3.us-west-2.amazonaws.com/chin-chin/chin-chin-group.png"
         },
         {
+            title: "Our Mission",
+            type: "basicQuote",
+            description:
+                "Our mission is to share the highest-quality, homemade-style snacks with the world—recipes passed down through our African-rooted community. Snacks that bring the taste of home with every bite.",
+            image: { src: teamPhoto, alt: "Four people in Crunchee Munchies shirts behind a market table of chin-chin" },
+        },
+        {
             title: "Our Store",
             type: "topic",
             description: "What We Have In Store For You",
@@ -20,7 +29,7 @@ export const aboutUsContent: AboutUsContent = {
                     title: "Premium Packaged Chin-Chin",
                     description:
                         "Choose from a variety of sizes of our famous Chin Chin, packaged in premium, resealable bags to lock in freshness - All at a competitive price!",
-                    link: "shop/chin_chin_standard?variant=ch-1-750",
+                    link: "/shop/chin_chin_standard?variant=ch-1-750",
                     image:
                         "https://cruncheemunchies.s3.us-west-2.amazonaws.com/chin-chin/chin-chin750g.png",
                 },
@@ -28,7 +37,7 @@ export const aboutUsContent: AboutUsContent = {
                     title: "Chin-Chin Wholesale",
                     description:
                         "Perfect for large events, personal packaging, or resale—our wholesale Chin Chin lets you buy in bulk with ease!",
-                    link: "shop/chin_chin_wholesale?variant=ch-by-kg",
+                    link: "/shop/chin_chin_wholesale?variant=ch-by-kg",
                     image:
                         "https://cruncheemunchies.s3.us-west-2.amazonaws.com/chin-chin/chin-chin-bulk-order.png",
                 },
@@ -36,7 +45,7 @@ export const aboutUsContent: AboutUsContent = {
                     title: "Event Order",
                     description:
                         "Make your special events even sweeter with our custom-packaged Chin Chin! Includes personalized labels—perfect for weddings, parties, and celebrations of all kinds!",
-                    link: "shop/chin_chin_event_order?variant=ch-sp-130",
+                    link: "/shop/chin_chin_event_order?variant=ch-sp-130",
                     image:
                         "https://cruncheemunchies.s3.us-west-2.amazonaws.com/chin-chin/chin-chin-special-130g.png",
                 },
@@ -45,6 +54,7 @@ export const aboutUsContent: AboutUsContent = {
         {
             title: "Why Us?",
             type: "basicList",
+            layout: "columns",
             endMessage: "We're just getting started!",
             description: "Why try Our Product?",
             listItems: [
@@ -66,14 +76,9 @@ export const aboutUsContent: AboutUsContent = {
             ],
         },
         {
-            title: "Our Mission",
-            type: "basicQuote",
-            description:
-                "Our mission is to share the highest-quality, homemade-style snacks with the world—recipes passed down through our African-rooted community. Snacks that bring the taste of home with every bite",
-        },
-        {
             title: "What We're Planning",
             type: "basicList",
+            layout: "rows",
             endMessage: "Stay tuned, we've got much more to come!",
             description: "We're always looking to improve! Here's a sneak peek at what's to come:",
             listItems: [
