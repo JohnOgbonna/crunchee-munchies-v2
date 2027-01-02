@@ -24,14 +24,14 @@ const AdminItemVariants = ({ variants }: AdminItemVariantsProps) => {
     setVariantList(variants || []);
   }, [variants]);
 
-  if (!variantList || variantList.length === 0) {
-    return <p className="text-sm text-slate-500 italic">No variants available.</p>;
-  }
-
   const sortedVariants = useMemo(
     () => [...variantList].sort((a, b) => (a.listOrder || 0) - (b.listOrder || 0)),
     [variantList]
   );
+
+  if (!variantList || variantList.length === 0) {
+    return <p className="text-sm text-slate-500 italic">No variants available.</p>;
+  }
 
   const toggleEdit = (id: string) => {
     setEditStates((prev) => ({ ...prev, [id]: !prev[id] }));

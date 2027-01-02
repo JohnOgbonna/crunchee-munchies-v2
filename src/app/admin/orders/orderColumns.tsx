@@ -8,12 +8,12 @@ export const getOrderColumns = (router: ReturnType<typeof useRouter>): Column<Or
   {
     Header: 'Order ID',
     accessor: 'id',
-    // @ts-ignore: Suppress TypeScript error for disableSortBy
+    // @ts-expect-error: Suppress TypeScript error for disableSortBy
     disableSortBy: true,
   },
   {
     Header: 'Action',
-    // @ts-ignore: Suppress TypeScript error for disableSortBy
+    // @ts-expect-error: Suppress TypeScript error for disableSortBy
     disableSortBy: true,
     Cell: ({ row }: any) => (
       <button

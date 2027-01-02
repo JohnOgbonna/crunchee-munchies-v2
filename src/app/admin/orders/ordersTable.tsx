@@ -65,12 +65,11 @@ const OrderTable: React.FC<OrderTableProps> = ({
             >
               <thead className="bg-slate-100">
                 {headerGroups.map((headerGroup) => {
-                  // @ts-ignore: Suppress TypeScript error for getHeaderGroupProps
                   const { key, ...rest } = headerGroup.getHeaderGroupProps(); // Extract "key"
                   return (
                     <tr key={key} {...rest}> {/* Pass "key" explicitly */}
                       {headerGroup.headers.map((column) => {
-                        // @ts-ignore: Suppress TypeScript error for getHeaderProps and getSortByToggleProps
+                        // @ts-expect-error: Suppress TypeScript error for getHeaderProps and getSortByToggleProps
                         const { key: columnKey, ...columnRest } = column.getHeaderProps(column.getSortByToggleProps());
                         return (
                           <th
@@ -79,14 +78,13 @@ const OrderTable: React.FC<OrderTableProps> = ({
                             className="px-4 py-3 border-b text-left md:text-sm font-medium text-slate-700 whitespace-nowrap cursor-pointer"
                           >
                             <div className="flex items-center gap-1">
-                              {/* @ts-ignore: Suppress TypeScript error for render */}
                               {column.render('Header')}
-                              {/* @ts-ignore: Suppress TypeScript error for disableSortBy */}
+                              {/* @ts-expect-error: Suppress TypeScript error for disableSortBy */}
                               {!column.disableSortBy && (
                                 <>
-                                  {/* @ts-ignore: Suppress TypeScript error for isSorted and isSortedDesc */}
+                                  {/* @ts-expect-error: Suppress TypeScript error for isSorted and isSortedDesc */}
                                   {column.isSorted ? (
-                                    // @ts-ignore: Suppress TypeScript error for isSortedDesc
+                                    // @ts-expect-error: Suppress TypeScript error for isSortedDesc
                                     column.isSortedDesc ? (
                                       <ArrowDown size={14} />
                                     ) : (
@@ -108,12 +106,10 @@ const OrderTable: React.FC<OrderTableProps> = ({
               <tbody {...getTableBodyProps()}>
                 {rows.map((row) => {
                   prepareRow(row);
-                  // @ts-ignore: Suppress TypeScript error for getRowProps
                   const { key, ...rest } = row.getRowProps(); // Extract "key"
                   return (
                     <tr key={key} {...rest} className="hover:bg-slate-50 transition"> {/* Pass "key" explicitly */}
                       {row.cells.map((cell) => {
-                        // @ts-ignore: Suppress TypeScript error for getCellProps
                         const { key: cellKey, ...cellRest } = cell.getCellProps(); // Extract "key"
                         return (
                           <td
@@ -121,7 +117,6 @@ const OrderTable: React.FC<OrderTableProps> = ({
                             {...cellRest} // Spread remaining props
                             className="px-4 py-3 border-b md:text-sm whitespace-nowrap"
                           >
-                            {/* @ts-ignore: Suppress TypeScript error for render */}
                             {cell.render('Cell')}
                           </td>
                         );
