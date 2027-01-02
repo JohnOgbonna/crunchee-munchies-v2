@@ -1,8 +1,9 @@
 'use client'
-import { MotionConfig, motion } from "framer-motion";
+import { MotionConfig, motion, useReducedMotion } from "framer-motion";
 import { ReactNode } from "react";
 
-// For visitors whose device asks for less motion, things fade in without moving
+// Wraps the whole site, in layout.tsx. For visitors whose device asks for less motion, things fade
+// in without moving. globals.css does the same for animations made with CSS classes.
 export const MotionSettings = ({ children }: { children: ReactNode }) => (
     <MotionConfig reducedMotion="user">{children}</MotionConfig>
 );
@@ -20,6 +21,7 @@ interface RevealProps {
 // Brings its contents in the first time they're scrolled into view
 const Reveal = ({ children, className, as = "div", x = 0, y = 0, order = 0, lift = false }: RevealProps) => {
     const Tag = as === "li" ? motion.li : motion.div;
+    const lessMotion = useReducedMotion();
 
     return (
         <Tag
@@ -32,8 +34,8 @@ const Reveal = ({ children, className, as = "div", x = 0, y = 0, order = 0, lift
             {lift ? (
                 <motion.div
                     className="h-full"
-                    whileHover={{ y: -6 }}
-                    whileTap={{ scale: 0.97 }}
+                    whileHover={{ y: lessMotion ? 0 : -6 }}
+                    whileTap={{ scale: lessMotion ? 1 : 0.97 }}
                     transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 >
                     {children}

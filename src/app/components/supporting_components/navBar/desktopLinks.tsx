@@ -37,7 +37,7 @@ const DesktopLink = ({ link, current }: { link: NavLink; current: boolean }) => 
                 href={href}
                 onClick={close}
                 aria-current={current ? "page" : undefined}
-                className={`relative py-5 font-semibold whitespace-nowrap text-[.95rem] lg:text-base hover:text-toast transition-colors ${hasProducts ? "pl-2.5 lg:pl-4 pr-0.5 lg:pr-1" : "px-2.5 lg:px-4"}`}
+                className={`relative py-5 font-semibold whitespace-nowrap text-[.95rem] lg:text-base hover:text-toast transition-colors ${hasProducts ? "pl-2 lg:pl-4 pr-0.5 lg:pr-1" : "px-2 lg:px-4"}`}
             >
                 <span className="relative">
                     {label}
@@ -58,7 +58,7 @@ const DesktopLink = ({ link, current }: { link: NavLink; current: boolean }) => 
             <AnimatePresence>
                 {hasProducts && isOpen && (
                     <motion.ul
-                        className="absolute left-0 top-full w-[320px] p-2 rounded-2xl bg-background shadow-xl"
+                        className="absolute left-0 top-full w-[320px] p-2 rounded-2xl border border-ink/10 bg-background shadow-xl"
                         initial={{ opacity: 0, y: -8 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}
@@ -72,7 +72,7 @@ const DesktopLink = ({ link, current }: { link: NavLink; current: boolean }) => 
                                     </span>
                                     <span>
                                         <span className="block font-bold leading-snug">{product.name}</span>
-                                        <span className="block text-sm text-slate-700">{getPriceLabel(product)}</span>
+                                        <span className="block text-sm text-copy">{getPriceLabel(product)}</span>
                                     </span>
                                 </Link>
                             </li>

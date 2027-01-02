@@ -21,8 +21,8 @@ export default async function Featured() {
     return (
         <section className="px-5 py-14 md:px-8 md:py-20 max-w-[1200px] mx-auto">
             <Reveal y={24} className="flex items-baseline justify-between gap-4 mb-6 md:mb-8">
-                <h2 className="font-extrabold tracking-tight text-navy text-3xl md:text-4xl">{title}</h2>
-                <Link href={link.href} className="flex-none font-semibold text-navy underline underline-offset-4 hover:text-toast">{link.label}</Link>
+                <h2 className="font-extrabold tracking-tight text-ink text-3xl md:text-4xl">{title}</h2>
+                <Link href={link.href} className="flex-none font-semibold text-ink underline underline-offset-4 hover:text-toast">{link.label}</Link>
             </Reveal>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5">
                 {items.map((item, index) => (

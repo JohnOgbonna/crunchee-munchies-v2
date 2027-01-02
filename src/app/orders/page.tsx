@@ -32,13 +32,13 @@ const OrderSearchPage = () => {
 
     return (
         <div className="min-h-screen flex flex-col items-center justify-center p-4">
-            <div className="w-full max-w-md mx-auto p-6 mt-10 bg-white rounded shadow">
-                <h1 className="text-2xl font-semibold mb-4 text-center text-yellow-600">
+            <div className="w-full max-w-md mx-auto p-6 mt-10 bg-paper rounded shadow">
+                <h1 className="text-2xl font-semibold mb-4 text-center text-yellow-600 dark:text-toast">
                     Find Your Order
                 </h1>
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div>
-                        <label htmlFor="confirmation" className="block text-sm font-medium text-gray-700">
+                        <label htmlFor="confirmation" className="block text-sm font-medium text-copy">
                             Confirmation Number
                         </label>
                         <input
@@ -46,11 +46,11 @@ const OrderSearchPage = () => {
                             id="confirmation"
                             value={confirmationNumber}
                             onChange={(e) => setConfirmationNumber(e.target.value)}
-                            className="mt-1 block w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-yellow-500 focus:border-yellow-500"
+                            className="mt-1 block w-full px-3 py-2 border bg-paper rounded-md shadow-sm focus:outline-none focus:ring-yellow-500 focus:border-yellow-500"
                         />
                     </div>
                     <div>
-                        <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+                        <label htmlFor="email" className="block text-sm font-medium text-copy">
                             Email Address
                         </label>
                         <input
@@ -58,17 +58,17 @@ const OrderSearchPage = () => {
                             id="email"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            className="mt-1 block w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-yellow-500 focus:border-yellow-500"
+                            className="mt-1 block w-full px-3 py-2 border bg-paper rounded-md shadow-sm focus:outline-none focus:ring-yellow-500 focus:border-yellow-500"
                         />
                     </div>
 
                     {errorMessage && (
-                        <div className="text-red-600 text-sm font-medium">{errorMessage}</div>
+                        <div className="text-red-600 dark:text-danger text-sm font-medium">{errorMessage}</div>
                     )}
 
                     <button
                         type="submit"
-                        className="w-full bg-yellow-500 hover:bg-yellow-600 text-white py-2 px-4 rounded font-semibold"
+                        className="w-full bg-yellow-500 hover:bg-yellow-600 text-white dark:text-navy py-2 px-4 rounded font-semibold"
                     >
                         View Order
                     </button>

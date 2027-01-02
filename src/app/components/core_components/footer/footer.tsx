@@ -1,11 +1,17 @@
 'use client';
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
-import { slideIn } from "@/app/data/ui";
 import Link from "next/link";
 import { FaInstagram, FaTiktok } from "react-icons/fa";
+import Reveal from "../../supporting_components/reveal";
+import { footerContent } from "@/app/data/footerContent";
 import { navSections } from "@/app/data/structures";
 import { siteInfo } from "@/app/data/siteInfo";
+
+const { message, linksTitle, socialsTitle, rights } = footerContent;
+const socials = [
+    { name: "Instagram", href: siteInfo.instagram, Icon: FaInstagram },
+    { name: "TikTok", href: siteInfo.tikTok, Icon: FaTiktok },
+];
 
 const Footer = () => {
     const pathname = usePathname();
@@ -14,54 +20,43 @@ const Footer = () => {
     if (pathname.startsWith("/admin")) return null;
 
     return (
-        <footer className="w-full bg-primary text-slate-700 py-8 px-4 md:px-12 lg:px-20 bg-[#f5e3c5] mt-12">
-            <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:justify-between gap-8 text-center md:text-left">
-                {/* Branding & About */}
-                <div className="flex-1">
-                    <motion.h2 className="text-xl font-bold"
-                        {...slideIn({ once: true })}
-                    >
-                        {siteInfo.name}
-                    </motion.h2>
-                    <p className="text-sm mt-2">
-                        {siteInfo.tagline}
-                    </p>
-                </div>
+        <footer className="mt-14 md:mt-20 bg-sand text-copy">
+            <div className="px-5 pt-12 pb-6 md:px-8 md:pt-16 max-w-[1200px] mx-auto">
+                <div className="grid grid-cols-2 md:grid-cols-[2fr_1fr_auto] gap-x-6 gap-y-10 md:gap-x-12">
+                    <Reveal y={24} className="col-span-2 md:col-span-1">
+                        <p className="text-2xl md:text-3xl font-extrabold tracking-tight text-ink">{siteInfo.name}</p>
+                        <p className="mt-2 text-lg">{siteInfo.tagline}</p>
+                        <Link href={message.href} className="mt-6 inline-block px-7 py-3.5 rounded-full font-bold text-paper bg-action hover:bg-action-hover transition-colors">
+                            {message.label}
+                        </Link>
+                    </Reveal>
 
-                {/* Navigation Links */}
-                <div className="flex-1">
-                    <h3 className="text-lg font-semibold">Quick Links</h3>
-                    <ul className="mt-2 space-y-2">
-                        {Object.entries(navSections).map(([key, value]) => (
-                            <li key={key}>
-                                <Link href={`/${key}`} className="hover:underline">{value}</Link>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
+                    <nav aria-label="Footer">
+                        <h2 className="font-bold text-ink">{linksTitle}</h2>
+                        <ul className="mt-2">
+                            {Object.entries(navSections).map(([key, label]) => (
+                                <li key={key}>
+                                    <Link href={`/${key}`} className="inline-block py-1.5 underline-offset-4 hover:underline hover:text-toast transition-colors">{label}</Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
 
-                {/* Social Media */}
-                <div className="flex-1">
-                    <h3 className="text-lg font-semibold">Follow Us</h3>
-                    <div className="flex justify-center md:justify-start space-x-4 mt-2">
-                        <a href={siteInfo.instagram} target="_blank" rel="noopener noreferrer">
-                            <FaInstagram size={24} className="hover:text-accent transition" />
-                        </a>
-                        <a href={siteInfo.tikTok} target="_blank" rel="noopener noreferrer">
-                            <FaTiktok size={24} className="hover:text-accent transition" />
-                        </a>
+                    <div>
+                        <h2 className="font-bold text-ink">{socialsTitle}</h2>
+                        <div className="mt-3 flex gap-3">
+                            {socials.map(({ name, href, Icon }) => (
+                                <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={name} className="p-3 rounded-full text-paper bg-action hover:bg-action-hover transition-colors">
+                                    <Icon size={22} aria-hidden="true" />
+                                </a>
+                            ))}
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            {/* Send us a message */}
-            <div className="text-center mt-8 text-lg font-semibold cursor-pointer hover:underline hover:scale-105 transition-all ease-out duration-300">
-                <Link href="/connect#contact_message" className="hover:underline">Send Us a Message</Link>
-            </div>
-
-            {/* Copyright */}
-            <div className="text-center text-sm mt-8 border-t border-opacity-50 pt-4">
-                <p>&copy; {new Date().getFullYear()} {siteInfo.name}. All rights reserved.</p>
+                <p className="mt-10 md:mt-14 pt-6 border-t border-ink/15 text-sm">
+                    &copy; {new Date().getFullYear()} {siteInfo.name}. {rights}
+                </p>
             </div>
         </footer>
     );

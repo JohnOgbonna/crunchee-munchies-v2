@@ -86,7 +86,7 @@ const OrderPageContent = () => {
     return (
         <div className="p-4 mx-auto max-w-[1440px]">
             {formSubmitted && customerData && <Confirmation handleItemClose = {handleClose} handleClose={handleSummaryClose} customerData={customerData} type="order" finalOrder={finalOrder} />}
-            <h2 className="text-xl font-semibold mb-4 text-slate-700">
+            <h2 className="text-xl font-semibold mb-4 text-copy">
                 Select Order to Complete:
             </h2>
 
@@ -111,8 +111,8 @@ const OrderPageContent = () => {
                         </div>
                     )) : (
                         <div className="flex flex-col gap-4 font-bold">
-                            {<p className="text-slate-700">No orders found.</p>}
-                            <a href="/shop" className="text-blue-600 hover:scale-105 transition-all ease-out duration-400 underline">
+                            {<p className="text-copy">No orders found.</p>}
+                            <a href="/shop" className="text-blue-600 dark:text-toast hover:scale-105 transition-all ease-out duration-400 underline">
                                 Shop Now
                             </a>
                         </div>
@@ -121,7 +121,7 @@ const OrderPageContent = () => {
 
                 {/* Expanded Order View */}
                 <div
-                    className={`fixed top-0 left-0 w-full h-full bg-white md:relative md:w-2/3 lg:ml-4 transition-transform duration-500 ease-in-out md:max-w-[600px] overflow-y-scroll scrollbar-hide 
+                    className={`fixed top-0 left-0 w-full h-full bg-paper md:relative md:w-2/3 lg:ml-4 transition-transform duration-500 ease-in-out md:max-w-[600px] overflow-y-scroll scrollbar-hide 
                     ${selectedItem ? "translate-x-0 opacity-100 scale-100" : "translate-x-full opacity-0 scale-95"} 
                     ${isExiting ? "translate-x-[130%] opacity-0 scale-90" : ""}`}
                 >

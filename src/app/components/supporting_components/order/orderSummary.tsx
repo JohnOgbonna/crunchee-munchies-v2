@@ -35,7 +35,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({ selectedItemId, orders, isO
     const selectedItem = items[selectedItemId];
 
     if (!selectedItem) {
-        return <div className="text-center text-gray-600">Item not found.</div>;
+        return <div className="text-center text-copy">Item not found.</div>;
     }
 
     const variations: { [variantId: string]: itemSizeVariation } = {};
@@ -50,14 +50,14 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({ selectedItemId, orders, isO
     });
 
     return (
-        <div className={`${isSelected && isOrderPage ? 'border-2 border-blue-500 shadow-xl' : 'border-gray-300 scale-95'} transition-all duration-400 ease-in-out p-2 md:p-4 border rounded-lg bg-[#f5e3c5] shadow-md sm:w-full max-w-[450px] mx-auto md:min-w-[340px] lg:min-w-[375px]`}>
+        <div className={`${isSelected && isOrderPage ? 'border-2 border-blue-500 dark:border-toast shadow-xl' : 'border-gray-300 dark:border-ink/20 scale-95'} transition-all duration-400 ease-in-out p-2 md:p-4 border rounded-lg bg-[#f5e3c5] dark:bg-sand shadow-md sm:w-full max-w-[450px] mx-auto md:min-w-[340px] lg:min-w-[375px]`}>
             <div className="flex justify-between items-center mb-2">
                 <h3 className="text-md font-semibold underline">{`${selectedItem.name} Order Total: $${orderTotal.toFixed(2)}`}</h3>
             </div>
             <ul className="space-y-1 flex flex-col justify-center">
                 {Object.entries(selectedOrder.variations).map(([variantId, orderItem]) =>
                     orderItem.quantity > 0 ? (
-                        <li key={variantId} className="flex gap-x-2 items-center text-gray-700 w-full text-[.8rem] md:text-[.9rem] justify-between">
+                        <li key={variantId} className="flex gap-x-2 items-center text-copy w-full text-[.8rem] md:text-[.9rem] justify-between">
                             <span className="w-[120px] md:w-[180px] text-center">
                                 <span>
                                     {`${getVariantName(variations[variantId])} - `}
@@ -75,7 +75,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({ selectedItemId, orders, isO
                     ) : null
                 )}
             </ul>
-            <p className="font-bold text-sm text-gray-600 text-center mt-1 hover:underline cursor-pointer hover:text-gray-800 hover:scale-105 transition-all duration-300 w-fit mx-auto"
+            <p className="font-bold text-sm text-copy text-center mt-1 hover:underline cursor-pointer hover:text-ink hover:scale-105 transition-all duration-300 w-fit mx-auto"
                 onClick={() => removeOrder(selectedItemId)}
             >Remove</p>
         </div>

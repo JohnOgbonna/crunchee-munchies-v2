@@ -64,24 +64,24 @@ const Panel = ({ items, onClose }: { items: OrderPanelProps["items"]; onClose: (
                 aria-label={cartContent.title}
                 tabIndex={-1}
                 onKeyDown={handleTab}
-                className="absolute inset-y-0 right-0 w-[92vw] max-w-[440px] flex flex-col bg-background text-slate-700 shadow-2xl outline-none"
+                className="absolute inset-y-0 right-0 w-[92vw] max-w-[440px] flex flex-col bg-background text-copy shadow-2xl outline-none"
                 initial={{ x: "100%" }}
                 animate={{ x: 0 }}
                 exit={{ x: "100%" }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             >
-                <div className="flex-none h-16 px-5 flex items-center justify-between bg-peach border-b border-navy/10">
-                    <h2 className="text-xl font-extrabold tracking-tight text-navy">{cartContent.title}</h2>
-                    <button type="button" aria-label={cartContent.closeLabel} onClick={onClose} className="p-2.5 -mr-2.5 rounded-full text-navy hover:bg-apricot transition-colors">
+                <div className="flex-none h-16 px-5 flex items-center justify-between bg-peach border-b border-ink/10">
+                    <h2 className="text-xl font-extrabold tracking-tight text-ink">{cartContent.title}</h2>
+                    <button type="button" aria-label={cartContent.closeLabel} onClick={onClose} className="p-2.5 -mr-2.5 rounded-full text-ink hover:bg-ink/10 transition-colors">
                         <CloseIcon size={22} />
                     </button>
                 </div>
 
                 {ids.length === 0 ? (
                     <div className="flex-1 flex flex-col items-center justify-center p-8 text-center">
-                        <p className="text-2xl font-extrabold tracking-tight text-navy">{cartContent.emptyTitle}</p>
+                        <p className="text-2xl font-extrabold tracking-tight text-ink">{cartContent.emptyTitle}</p>
                         <p className="mt-2 leading-relaxed">{cartContent.emptyDescription}</p>
-                        <Link href="/shop" onClick={onClose} className="mt-6 px-7 py-3.5 rounded-full font-bold text-white bg-navy hover:bg-slate-700 transition-colors">
+                        <Link href="/shop" onClick={onClose} className="mt-6 px-7 py-3.5 rounded-full font-bold text-paper bg-action hover:bg-action-hover transition-colors">
                             {cartContent.shopLabel}
                         </Link>
                     </div>

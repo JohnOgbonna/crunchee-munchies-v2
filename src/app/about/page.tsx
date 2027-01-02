@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import Reveal, { MotionSettings } from "../components/supporting_components/reveal";
+import Reveal from "../components/supporting_components/reveal";
 import { aboutUsContent } from "../data/aboutUsContent";
 import type { AboutUsSection, BasicListSection, BasicQuoteSection, HeroSection, TopicSection } from "../typesAndInterfaces/aboutTypes";
 
@@ -11,15 +11,13 @@ export default function AboutUs() {
     const { sections, closingLink } = aboutUsContent;
 
     return (
-        <div className="text-slate-700">
-            <MotionSettings>
-                {sections.map((section) => <SectionRenderer key={section.title} section={section} />)}
-                <Reveal y={24} className={`${container} pt-12 md:pt-16 text-center`}>
-                    <Link href={closingLink.href} className="inline-block px-9 py-4 text-lg font-bold rounded-full text-white bg-navy hover:bg-slate-700 transition-colors">
-                        {closingLink.label}
-                    </Link>
-                </Reveal>
-            </MotionSettings>
+        <div className="text-copy">
+            {sections.map((section) => <SectionRenderer key={section.title} section={section} />)}
+            <Reveal y={24} className={`${container} pt-12 md:pt-16 text-center`}>
+                <Link href={closingLink.href} className="inline-block px-9 py-4 text-lg font-bold rounded-full text-paper bg-action hover:bg-action-hover transition-colors">
+                    {closingLink.label}
+                </Link>
+            </Reveal>
         </div>
     );
 }
@@ -44,7 +42,7 @@ const Hero = ({ section }: { section: HeroSection }) => (
             <div className="md:max-w-[560px]">
                 <Reveal y={24}>
                     <p className="text-sm font-semibold text-toast">{aboutUsContent.title}</p>
-                    <h1 className="mt-3 font-extrabold tracking-tight text-navy text-[2.25rem] leading-[1.1] lg:text-[3.25rem] lg:leading-[1.08]">{section.quote}</h1>
+                    <h1 className="mt-3 font-extrabold tracking-tight text-ink text-[2.25rem] leading-[1.1] lg:text-[3.25rem] lg:leading-[1.08]">{section.quote}</h1>
                 </Reveal>
                 <Reveal y={24} order={2}>
                     <p className="mt-5 text-lg leading-relaxed">{section.description}</p>
@@ -68,7 +66,7 @@ const Quote = ({ section }: { section: BasicQuoteSection }) => (
             </Reveal>
             <Reveal x={60} order={1}>
                 <h2 className={heading}>{section.title}</h2>
-                <p className="mt-4 text-xl md:text-2xl leading-relaxed md:leading-relaxed text-sand">{section.description}</p>
+                <p className="mt-4 text-xl md:text-2xl leading-relaxed md:leading-relaxed text-cream">{section.description}</p>
             </Reveal>
         </div>
     </section>
@@ -77,7 +75,7 @@ const Quote = ({ section }: { section: BasicQuoteSection }) => (
 const Topic = ({ section }: { section: TopicSection }) => (
     <section className={`${container} py-14 md:py-20`}>
         <Reveal y={24}>
-            <h2 className={`${heading} text-navy`}>{section.title}</h2>
+            <h2 className={`${heading} text-ink`}>{section.title}</h2>
             <p className="mt-2 text-lg">{section.description}</p>
         </Reveal>
         <div className="mt-6 md:mt-8 grid md:grid-cols-3 gap-4 md:gap-5">
@@ -88,7 +86,7 @@ const Topic = ({ section }: { section: TopicSection }) => (
                             <Image src={item.image} alt="" fill sizes="(min-width: 768px) 33vw, 96px" className="object-contain transition-transform duration-300 group-hover:scale-105" />
                         </div>
                         <div>
-                            <h3 className="text-lg md:text-xl font-bold text-navy leading-snug">{item.title}</h3>
+                            <h3 className="text-lg md:text-xl font-bold text-ink leading-snug">{item.title}</h3>
                             <p className="mt-1.5 leading-relaxed">{item.description}</p>
                         </div>
                     </Link>
@@ -102,13 +100,13 @@ const ListColumns = ({ section }: { section: BasicListSection }) => (
     <section className="bg-sand">
         <div className={`${container} py-14 md:py-20`}>
             <Reveal y={24}>
-                <h2 className={`${heading} text-navy`}>{section.title}</h2>
+                <h2 className={`${heading} text-ink`}>{section.title}</h2>
                 <p className="mt-2 text-lg">{section.description}</p>
             </Reveal>
             <ul className="mt-8 md:mt-10 grid md:grid-cols-3 gap-8 md:gap-10">
                 {section.listItems.map((item, index) => (
                     <Reveal as="li" key={item.title} y={40} order={index} className="border-t-4 border-apricot pt-4">
-                        <h3 className="text-xl font-bold text-navy">{item.title}</h3>
+                        <h3 className="text-xl font-bold text-ink">{item.title}</h3>
                         <p className="mt-2 leading-relaxed">{item.description}</p>
                     </Reveal>
                 ))}
@@ -121,13 +119,13 @@ const ListColumns = ({ section }: { section: BasicListSection }) => (
 const ListRows = ({ section }: { section: BasicListSection }) => (
     <section className={`${container} pt-14 md:pt-20 overflow-hidden`}>
         <Reveal y={24}>
-            <h2 className={`${heading} text-navy`}>{section.title}</h2>
+            <h2 className={`${heading} text-ink`}>{section.title}</h2>
             <p className="mt-2 text-lg">{section.description}</p>
         </Reveal>
-        <ul className="mt-6 md:mt-8 divide-y divide-navy/20 border-y border-navy/20">
+        <ul className="mt-6 md:mt-8 divide-y divide-ink/20 border-y border-ink/20">
             {section.listItems.map((item, index) => (
                 <Reveal as="li" key={item.title} x={50} order={index} className="py-6 grid md:grid-cols-[2fr_3fr] gap-2 md:gap-10">
-                    <h3 className="text-xl font-bold text-navy">{item.title}</h3>
+                    <h3 className="text-xl font-bold text-ink">{item.title}</h3>
                     <p className="leading-relaxed">{item.description}</p>
                 </Reveal>
             ))}

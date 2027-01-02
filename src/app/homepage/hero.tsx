@@ -1,5 +1,5 @@
 'use client'
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
@@ -18,12 +18,15 @@ const rise = {
 };
 
 export default function Hero() {
+    const lessMotion = useReducedMotion();
+    const press = { whileHover: { scale: lessMotion ? 1 : 1.05 }, whileTap: { scale: lessMotion ? 1 : 0.95 } };
+
     return (
         <section className="bg-sand overflow-hidden">
             <div className="px-5 pt-10 pb-12 md:px-8 md:py-16 flex flex-col md:flex-row items-center justify-between gap-10 max-w-[1200px] mx-auto">
                 <motion.div className="md:max-w-[540px]" variants={textGroup} initial="hidden" animate="visible">
                     <motion.p variants={rise} className="text-sm font-semibold text-toast">{eyebrow}</motion.p>
-                    <motion.h1 variants={textGroup} className="mt-3 font-extrabold tracking-tight text-navy text-[2.5rem] leading-[1.08] lg:text-6xl lg:leading-[1.05]">
+                    <motion.h1 variants={textGroup} className="mt-3 font-extrabold tracking-tight text-ink text-[2.5rem] leading-[1.08] lg:text-6xl lg:leading-[1.05]">
                         {title.split(" ").map((word, index) => (
                             <Fragment key={index}>
                                 <motion.span variants={rise} className="inline-block">{word}</motion.span>{" "}
@@ -34,13 +37,13 @@ export default function Hero() {
                         {description}
                     </motion.p>
                     <motion.div variants={rise} className="mt-7 flex flex-wrap gap-3">
-                        <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                            <Link href={primaryLink.href} className="block px-7 py-3.5 font-bold rounded-full text-white bg-navy border-2 border-navy hover:bg-slate-700 transition-colors">
+                        <motion.div {...press}>
+                            <Link href={primaryLink.href} className="block px-7 py-3.5 font-bold rounded-full text-paper bg-action border-2 border-action hover:bg-action-hover transition-colors">
                                 {primaryLink.label}
                             </Link>
                         </motion.div>
-                        <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                            <Link href={secondaryLink.href} className="block px-7 py-3.5 font-bold rounded-full text-navy border-2 border-navy hover:bg-navy hover:text-white transition-colors">
+                        <motion.div {...press}>
+                            <Link href={secondaryLink.href} className="block px-7 py-3.5 font-bold rounded-full text-ink border-2 border-ink hover:bg-action hover:text-paper transition-colors">
                                 {secondaryLink.label}
                             </Link>
                         </motion.div>

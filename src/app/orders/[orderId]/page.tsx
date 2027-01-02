@@ -43,7 +43,7 @@ const ClientOrderDetailPage = ({ params }: { params: { orderId: string } }) => {
 
   if (isValid === null || isLoading) {
     return (
-      <div className="p-6 text-lg text-center text-slate-600">
+      <div className="p-6 text-lg text-center text-copy">
         <Loading message="Validating Order" />
       </div>
     );
@@ -51,14 +51,14 @@ const ClientOrderDetailPage = ({ params }: { params: { orderId: string } }) => {
 
   if (!isValid) {
     return (
-      <div className="p-6 max-w-md mx-auto text-center bg-white rounded shadow mt-20">
-        <h2 className="text-xl font-bold text-red-600 mb-4">Order not found</h2>
-        <p className="text-gray-700 mb-4">
+      <div className="p-6 max-w-md mx-auto text-center bg-paper rounded shadow mt-20">
+        <h2 className="text-xl font-bold text-red-600 dark:text-danger mb-4">Order not found</h2>
+        <p className="text-copy mb-4">
           The confirmation number and email provided do not match our records.
         </p>
         <button
           onClick={() => router.push("/orders")}
-          className="bg-yellow-500 hover:bg-yellow-600 text-white py-2 px-4 rounded"
+          className="bg-yellow-500 hover:bg-yellow-600 text-white dark:text-navy py-2 px-4 rounded"
         >
           Try Again
         </button>

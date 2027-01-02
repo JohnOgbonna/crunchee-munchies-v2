@@ -27,23 +27,23 @@ const InCart = ({ item }: { item: item }) => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
                 >
-                    <h2 className="font-bold text-navy">{shopContent.inCartTitle}</h2>
-                    <ul className="mt-1 divide-y divide-navy/15">
+                    <h2 className="font-bold text-ink">{shopContent.inCartTitle}</h2>
+                    <ul className="mt-1 divide-y divide-ink/15">
                         {lines.map(({ variant, quantity }) => (
                             <li key={variant.id} className="flex items-center gap-3 py-2">
                                 <span className="flex-1">{getVariantName(variant)} <span className="whitespace-nowrap">&times; {quantity}{isSoldByKg(variant) && " kg"}</span></span>
-                                <span className="font-semibold text-navy">${(variant.price * quantity).toFixed(2)}</span>
-                                <button type="button" aria-label={`Remove ${getVariantName(variant)}`} onClick={() => clearItemVariation(item.id, variant.id)} className="p-2 -mr-2 rounded-full text-navy hover:bg-peach transition-colors">
+                                <span className="font-semibold text-ink">${(variant.price * quantity).toFixed(2)}</span>
+                                <button type="button" aria-label={`Remove ${getVariantName(variant)}`} onClick={() => clearItemVariation(item.id, variant.id)} className="p-2 -mr-2 rounded-full text-ink hover:bg-peach transition-colors">
                                     <CloseIcon size={18} />
                                 </button>
                             </li>
                         ))}
                     </ul>
-                    <p className="pt-3 border-t-2 border-navy/20 flex justify-between text-lg font-bold text-navy">
+                    <p className="pt-3 border-t-2 border-ink/20 flex justify-between text-lg font-bold text-ink">
                         <span>Total</span>
                         <span>${total.toFixed(2)}</span>
                     </p>
-                    <Link href={`/order?item=${item.id}`} className="mt-4 block py-3.5 rounded-full text-center font-bold text-white bg-toast hover:bg-navy transition-colors">
+                    <Link href={`/order?item=${item.id}`} className="mt-4 block py-3.5 rounded-full text-center font-bold text-paper bg-toast hover:bg-action transition-colors">
                         {shopContent.completeOrderLabel}
                     </Link>
                 </motion.div>

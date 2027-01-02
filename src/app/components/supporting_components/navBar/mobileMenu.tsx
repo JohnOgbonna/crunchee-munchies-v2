@@ -49,7 +49,7 @@ const MobileMenu = ({ id, links, pathname, showSocials, onClose }: MobileMenuPro
             transition={{ duration: 0.2, ease: "easeOut" }}
         >
             <motion.div className="min-h-full flex flex-col px-5 pt-3 pb-8" variants={list} initial="hidden" animate="visible">
-                <ul className="divide-y divide-navy/15">
+                <ul className="divide-y divide-ink/15">
                     {links.map(({ href, label, products }) => {
                         const current = isCurrent(href, pathname);
                         return (
@@ -84,10 +84,10 @@ const MobileMenu = ({ id, links, pathname, showSocials, onClose }: MobileMenuPro
 
                 {showSocials && (
                     <motion.div variants={rise} className="mt-auto pt-8 flex gap-3">
-                        <a href={siteInfo.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="p-3 rounded-full text-white bg-navy">
+                        <a href={siteInfo.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="p-3 rounded-full text-paper bg-action">
                             <FaInstagram size={22} />
                         </a>
-                        <a href={siteInfo.tikTok} target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="p-3 rounded-full text-white bg-navy">
+                        <a href={siteInfo.tikTok} target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="p-3 rounded-full text-paper bg-action">
                             <FaTiktok size={22} />
                         </a>
                     </motion.div>

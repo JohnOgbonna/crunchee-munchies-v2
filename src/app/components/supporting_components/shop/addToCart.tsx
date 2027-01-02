@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { toast } from "sonner";
 import { useOrderContext } from "@/app/context/OrderContext";
 import { shopContent } from "@/app/data/shopContent";
@@ -9,13 +9,14 @@ import { isSoldByKg } from "@/app/lib/itemPrice";
 import { getQuantityLimits } from "@/app/lib/variants";
 import { itemSizeVariation } from "@/app/typesAndInterfaces/orderTypes";
 
-const stepButton = "h-12 flex-none flex items-center justify-center rounded-full text-2xl font-bold text-navy hover:bg-peach disabled:opacity-30 disabled:hover:bg-transparent transition-colors";
+const stepButton = "h-12 flex-none flex items-center justify-center rounded-full text-2xl font-bold text-ink hover:bg-peach disabled:opacity-30 disabled:hover:bg-transparent transition-colors";
 
 // Give this a key of the variant's id, so each size starts with its own quantity
 const AddToCart = ({ variant }: { variant: itemSizeVariation }) => {
     const { orders, addOrder } = useOrderContext();
     const inCart = orders[variant.parentId]?.variations[variant.id]?.quantity ?? 0;
     const { minimum, maximum } = getQuantityLimits(variant);
+    const lessMotion = useReducedMotion();
     const unit = isSoldByKg(variant) ? " kg" : "";
 
     // Text rather than a number, so the box can be empty while someone types
@@ -57,11 +58,11 @@ const AddToCart = ({ variant }: { variant: itemSizeVariation }) => {
         >
             {/* The button sits beside the quantity wherever its text fits, and drops below on narrow screens */}
             <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-4">
-                <div className="flex items-center rounded-full border-2 border-navy/20">
+                <div className="flex items-center rounded-full border-2 border-ink/20">
                     <button type="button" aria-label="One less" className={`${stepButton} ${unit ? "w-11" : "w-12"}`} disabled={quantity <= minimum} onClick={() => setTyped(String(clamp(quantity - 1)))}>
                         &minus;
                     </button>
-                    <label className="flex items-baseline justify-center text-lg font-bold text-navy">
+                    <label className="flex items-baseline justify-center text-lg font-bold text-ink">
                         <span className="sr-only">{unit ? "Quantity in kg" : "Quantity"}</span>
                         <input
                             type="text"
@@ -81,8 +82,8 @@ const AddToCart = ({ variant }: { variant: itemSizeVariation }) => {
                 <motion.button
                     type="submit"
                     disabled={!isValid || unchanged}
-                    whileTap={{ scale: 0.97 }}
-                    className="flex-1 min-w-max h-[52px] px-3 rounded-full font-bold text-white bg-navy hover:bg-slate-700 disabled:bg-navy/15 disabled:text-navy transition-colors"
+                    whileTap={{ scale: lessMotion ? 1 : 0.97 }}
+                    className="flex-1 min-w-max h-[52px] px-3 rounded-full font-bold text-paper bg-action hover:bg-action-hover disabled:bg-ink/15 disabled:text-ink transition-colors"
                 >
                     {/* The minimum width stops the button jumping as its wording changes */}
                     <span className="inline-block min-w-[168px] whitespace-nowrap">
@@ -91,7 +92,7 @@ const AddToCart = ({ variant }: { variant: itemSizeVariation }) => {
                     </span>
                 </motion.button>
             </div>
-            {limitMessage && <p role="status" className={`mt-2.5 text-sm font-semibold [@media(max-width:399px)]:text-center ${isValid ? "text-toast" : "text-red-700"}`}>{limitMessage}</p>}
+            {limitMessage && <p role="status" className={`mt-2.5 text-sm font-semibold [@media(max-width:399px)]:text-center ${isValid ? "text-toast" : "text-danger"}`}>{limitMessage}</p>}
         </form>
     );
 };

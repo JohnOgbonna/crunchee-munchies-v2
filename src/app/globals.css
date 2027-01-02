@@ -10,29 +10,72 @@
 }
 
 :root {
-  --background:  #faf0e0;
-  --foreground: #171717;
+  --background: 250 240 224;
+  --foreground: 23 23 23;
+  --sand: 247 231 204;
+  --peach: 251 223 189;
+  --honey: 245 199 142;
+  --paper: 255 255 255;
+  --ink: 38 52 74;
+  --copy: 51 65 85;
+  --toast: 147 70 23;
+  --danger: 185 28 28;
+  --action: 38 52 74;
+  --action-hover: 51 65 85;
+  --line: 229 231 235;
   --font-family: Montserrat1;
   color: #334155;
+  color-scheme: light;
 }
 
-/*
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-} */
+/* The admin pages are marked data-light-only and stay light */
+html.dark:not(:has([data-light-only])) {
+  --background: 20 28 42;
+  --foreground: 240 232 218;
+  --sand: 31 42 60;
+  --peach: 43 57 80;
+  --honey: 74 54 38;
+  --paper: 20 28 42;
+  --ink: 247 231 204;
+  --copy: 214 207 194;
+  --toast: 242 173 110;
+  --danger: 252 165 165;
+  --action: 245 199 142;
+  --action-hover: 251 223 189;
+  --line: 62 77 102;
+  color: #d6cfc2;
+  color-scheme: dark;
+}
 
 body {
-  color: var(--foreground);
-  background: var(--background);
+  color: rgb(var(--foreground));
+  background: rgb(var(--background));
   font-family: 'Montserrat1';
   margin: 0;
   padding: 0;
 }
 html{
   overflow-x: hidden;
+}
+
+/* For devices set to reduce motion: things still fade and change color, but nothing moves or grows */
+@media (prefers-reduced-motion: reduce) {
+  .transition-all,
+  .transition-transform {
+    transition-property: color, background-color, border-color, opacity !important;
+  }
+  .hover\:scale-105:hover,
+  .group:hover .group-hover\:scale-105 {
+    transform: none !important;
+  }
+  /* Loading dots and spinners fade in and out, so it's still clear something is happening */
+  .animate-bounce,
+  .animate-spin {
+    animation: gentle-fade 2s ease-in-out infinite !important;
+  }
+}
+@keyframes gentle-fade {
+  50% { opacity: 0.4; }
 }
 
 @layer utilities {

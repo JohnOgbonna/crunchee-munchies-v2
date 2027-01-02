@@ -24,9 +24,9 @@ export default async function ShopItemPage({ params }: ShopItemPageProps) {
   const item = items[params.item];
   if (!item) {
     return (
-      <div className="px-5 py-24 text-center text-slate-700">
-        <h1 className="font-extrabold tracking-tight text-navy text-3xl md:text-4xl">{shopContent.notFoundTitle}</h1>
-        <Link href={shopContent.backLink.href} className="mt-6 inline-block px-7 py-3.5 font-bold rounded-full text-white bg-navy hover:bg-slate-700 transition-colors">
+      <div className="px-5 py-24 text-center text-copy">
+        <h1 className="font-extrabold tracking-tight text-ink text-3xl md:text-4xl">{shopContent.notFoundTitle}</h1>
+        <Link href={shopContent.backLink.href} className="mt-6 inline-block px-7 py-3.5 font-bold rounded-full text-paper bg-action hover:bg-action-hover transition-colors">
           {shopContent.backLink.label}
         </Link>
       </div>

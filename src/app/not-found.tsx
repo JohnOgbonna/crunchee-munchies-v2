@@ -20,7 +20,7 @@ export default function NotFound() {
   }, [countdown, router]);
 
   return (
-    <div className="flex flex-col items-center justify-center h-screen bg-orange-100 text-gray-800">
+    <div className="flex flex-col items-center justify-center h-screen bg-orange-100 dark:bg-background text-copy">
       <h1 className="text-4xl font-bold mb-2">404 - Page Not Found</h1>
       <p className="text-lg">Redirecting to home in {countdown}...</p>
     </div>

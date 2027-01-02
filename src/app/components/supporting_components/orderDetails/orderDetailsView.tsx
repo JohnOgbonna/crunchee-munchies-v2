@@ -104,7 +104,7 @@ const OrderDetailView = ({ orderId, email, isAdmin = false }: OrderDetailViewPro
     };
 
     if (isLoading) return <Loading message="Loading Order" />;
-    if (error) return <div className="p-6 text-red-600">{error}</div>;
+    if (error) return <div className="p-6 text-red-600 dark:text-danger">{error}</div>;
     if (!orderData.order || !orderData.orderItems)
         return <div className="p-6">No order data available.</div>;
 
@@ -116,13 +116,13 @@ const OrderDetailView = ({ orderId, email, isAdmin = false }: OrderDetailViewPro
     };
 
     return (
-        <div className="max-w-5xl mx-auto p-4 md:p-6 bg-[#fff8e1] text-slate-700 rounded-lg shadow-md">
+        <div className="max-w-5xl mx-auto p-4 md:p-6 bg-[#fff8e1] dark:bg-sand text-copy rounded-lg shadow-md">
             <Toaster richColors={true} position="top-center" />
-            <h1 className="text-2xl font-bold text-yellow-600 mb-2">
+            <h1 className="text-2xl font-bold text-yellow-600 dark:text-toast mb-2">
                 Order #{orderData.order.id}
             </h1>
 
-            <div className="text-gray-800 space-y-2 mb-6">
+            <div className="text-copy space-y-2 mb-6">
                 {/* Status */}
                 <p>
                     <span className="font-semibold">Status:</span>{" "}
@@ -183,12 +183,12 @@ const OrderDetailView = ({ orderId, email, isAdmin = false }: OrderDetailViewPro
                 </p>
             </div>
 
-            <h2 className="text-xl font-bold text-gray-700 mb-4">Order Items</h2>
+            <h2 className="text-xl font-bold text-copy mb-4">Order Items</h2>
             <div className="space-y-6">
                 {orderData.orderItems.map((item) => (
                     <div
                         key={item.id}
-                        className="flex items-center justify-between gap-4 border-b pb-4 border-gray-200 max-w-[600px]"
+                        className="flex items-center justify-between gap-4 border-b pb-4 border-gray-200 dark:border-ink/20 max-w-[600px]"
                     >
                         <img
                             src={item.variant.url}
@@ -196,10 +196,10 @@ const OrderDetailView = ({ orderId, email, isAdmin = false }: OrderDetailViewPro
                             className="w-32 h-32 object-cover rounded-md"
                         />
                         <div className="flex flex-col gap-y-1">
-                            <h3 className="text-lg font-semibold text-yellow-600">
+                            <h3 className="text-lg font-semibold text-yellow-600 dark:text-toast">
                                 {getVariantName(item.variant)}
                             </h3>
-                            <p className="text-sm md:text-[1rem] hover:underline hover:text-blue-500">
+                            <p className="text-sm md:text-[1rem] hover:underline hover:text-blue-500 dark:hover:text-toast">
                                 <Link href={`/shop/${item.parent.id}?`}>
                                     Item Type: <span>{item.parent.name}</span>
                                 </Link>
@@ -217,7 +217,7 @@ const OrderDetailView = ({ orderId, email, isAdmin = false }: OrderDetailViewPro
                                 </span>
                             </p>
                         </div>
-                        <button className="p-2 bg-orange-300 text-white font-bold sm:text-md rounded-md hover:underline">
+                        <button className="p-2 bg-orange-300 text-white dark:text-navy font-bold sm:text-md rounded-md hover:underline">
                             <Link
                                 href={`/shop/${item.parent.id}?variant=${item.variant.id}`}
                                 target="_blank"
@@ -228,7 +228,7 @@ const OrderDetailView = ({ orderId, email, isAdmin = false }: OrderDetailViewPro
                     </div>
                 ))}
             </div>
-            <div className="mt-8 pt-4 border-t border-gray-200 space-y-2 max-w-[600px]">
+            <div className="mt-8 pt-4 border-t border-gray-200 dark:border-ink/20 space-y-2 max-w-[600px]">
                 <p>
                     <span className="font-bold">Delivery Method:</span>{" "}
                     {orderData.order.needs_delivery
@@ -245,7 +245,7 @@ const OrderDetailView = ({ orderId, email, isAdmin = false }: OrderDetailViewPro
                     <span className="font-bold">Order Total:</span> ${total.toFixed(2)}
                 </p>
             </div>
-            <footer className="text-center pt-8 text-xs text-gray-500">
+            <footer className="text-center pt-8 text-xs text-gray-500 dark:text-copy">
                 &copy; 2025 Crunchee Munchies. All rights reserved.
             </footer>
             <StatusUpdateModal

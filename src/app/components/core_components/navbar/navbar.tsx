@@ -7,12 +7,13 @@ import { usePathname } from "next/navigation";
 import { navSections, adminNavSections } from "@/app/data/structures";
 import { siteInfo } from "@/app/data/siteInfo";
 import { getCachedItems } from "@/app/lib/fetchItems";
+import { useScrollingDown } from "@/app/lib/useScrollingDown";
 import { item } from "@/app/typesAndInterfaces/orderTypes";
 import ShoppingCart from "../../supporting_components/icons/shoppingCart";
 import HamburgerMenu from "../../supporting_components/icons/hamburgerMenu";
 import DesktopLinks from "../../supporting_components/navBar/desktopLinks";
 import MobileMenu from "../../supporting_components/navBar/mobileMenu";
-import { MotionSettings } from "../../supporting_components/reveal";
+import ThemeToggle from "../../supporting_components/navBar/themeToggle";
 import OrderPanel from "../../supporting_components/shop/orderPanel";
 
 const MENU_ID = "mobile-menu";
@@ -23,6 +24,7 @@ function NavbarComponent({ pathname }: { pathname: string }) {
     const [items, setItems] = useState<Record<string, item> | undefined>(undefined);
     const menuButtonRef = useRef<HTMLButtonElement>(null);
     const isAdminPath = pathname.startsWith("/admin");
+    const isHidden = useScrollingDown() && !isOpen && !isCartOpen;
 
     useEffect(() => {
         if (isAdminPath) return;
@@ -61,40 +63,41 @@ function NavbarComponent({ pathname }: { pathname: string }) {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) closeMenu();
     };
 
+    // The bar hides by changing "top", because a transform would trap the full-screen menu and cart
+    // inside it. Tabbing to a link brings it back.
     return (
-        <MotionSettings>
-            <header className="sticky top-0 z-20 text-navy" onBlur={handleBlur}>
-                <nav aria-label="Main" className="relative z-10 bg-peach border-b border-navy/10">
-                    <div className="h-16 px-5 md:px-8 max-w-[1200px] mx-auto flex items-center justify-between gap-4">
-                        <Link
-                            href={isAdminPath ? "/admin" : "/"}
-                            onClick={closeMenu}
-                            className="text-xl [@media(max-width:359px)]:text-[1.05rem] md:text-[1.4rem] font-extrabold tracking-tight whitespace-nowrap hover:text-toast transition-colors"
-                        >
-                            {isAdminPath ? "Admin" : siteInfo.name}
-                        </Link>
-                        <div className="flex items-center gap-1 md:gap-3 -mr-2.5 md:mr-0">
-                            <DesktopLinks links={links} pathname={pathname} />
-                            {!isAdminPath && (
-                                <ShoppingCart onClick={() => {
-                                    closeMenu();
-                                    setIsCartOpen(true);
-                                }} />
-                            )}
-                            <HamburgerMenu ref={menuButtonRef} isOpen={isOpen} menuId={MENU_ID} onClick={() => setIsOpen(!isOpen)} />
-                        </div>
+        <header className={`sticky z-20 text-ink transition-[top] duration-300 motion-reduce:transition-none [&:has(:focus-visible)]:top-0 ${isHidden ? "-top-[66px]" : "top-0"}`} onBlur={handleBlur}>
+            <nav aria-label="Main" className="relative z-10 bg-peach border-b border-ink/10">
+                <div className="h-16 px-5 md:px-8 max-w-[1200px] mx-auto flex items-center justify-between gap-2 lg:gap-4">
+                    <Link
+                        href={isAdminPath ? "/admin" : "/"}
+                        onClick={closeMenu}
+                        className="text-xl [@media(max-width:359px)]:text-[.95rem] lg:text-[1.4rem] font-extrabold tracking-tight whitespace-nowrap hover:text-toast transition-colors"
+                    >
+                        {isAdminPath ? "Admin" : siteInfo.name}
+                    </Link>
+                    <div className="flex items-center md:gap-1 lg:gap-3 -mr-2 lg:mr-0">
+                        <DesktopLinks links={links} pathname={pathname} />
+                        {!isAdminPath && <ThemeToggle />}
+                        {!isAdminPath && (
+                            <ShoppingCart onClick={() => {
+                                closeMenu();
+                                setIsCartOpen(true);
+                            }} />
+                        )}
+                        <HamburgerMenu ref={menuButtonRef} isOpen={isOpen} menuId={MENU_ID} onClick={() => setIsOpen(!isOpen)} />
                     </div>
-                </nav>
+                </div>
+            </nav>
 
-                <AnimatePresence>
-                    {isOpen && <MobileMenu id={MENU_ID} links={links} pathname={pathname} showSocials={!isAdminPath} onClose={closeMenu} />}
-                </AnimatePresence>
+            <AnimatePresence>
+                {isOpen && <MobileMenu id={MENU_ID} links={links} pathname={pathname} showSocials={!isAdminPath} onClose={closeMenu} />}
+            </AnimatePresence>
 
-                {!isAdminPath && (
-                    <OrderPanel isCartOpen={isCartOpen} setIsCartOpen={setIsCartOpen} items={items} />
-                )}
-            </header>
-        </MotionSettings>
+            {!isAdminPath && (
+                <OrderPanel isCartOpen={isCartOpen} setIsCartOpen={setIsCartOpen} items={items} />
+            )}
+        </header>
     );
 }
 

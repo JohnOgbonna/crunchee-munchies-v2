@@ -19,11 +19,11 @@ export default function AboutUsHome() {
                     />
                 </Reveal>
                 <Reveal x={60} order={1}>
-                    <h2 className="font-extrabold tracking-tight text-navy text-3xl md:text-4xl">{title}</h2>
+                    <h2 className="font-extrabold tracking-tight text-ink text-3xl md:text-4xl">{title}</h2>
                     <p className="mt-4 text-lg leading-relaxed max-w-[520px]">
                         {description}
                     </p>
-                    <Link href={link.href} className="inline-block mt-6 font-bold text-navy underline underline-offset-4 hover:text-toast">
+                    <Link href={link.href} className="inline-block mt-6 font-bold text-ink underline underline-offset-4 hover:text-toast">
                         {link.label}
                     </Link>
                 </Reveal>

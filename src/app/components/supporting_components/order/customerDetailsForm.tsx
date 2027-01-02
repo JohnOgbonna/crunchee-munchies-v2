@@ -91,15 +91,15 @@ const CustomerDetailsForm = ({ item, items }: CustomerDetailsFormProps) => {
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 border-t-[1px] mt-4 py-4">
             <Toaster richColors={true} position="bottom-center" closeButton={false} />
             <SuspenseLoader isLoading={isLoading} type="order" />
-            <p className="text-[12px] text-red-600 italic">Note: We prepare and package every order individually. Once we approve your order, we will send you a follow up email and the details about how you can pick up your order and make payment.</p>
+            <p className="text-[12px] text-red-600 dark:text-danger italic">Note: We prepare and package every order individually. Once we approve your order, we will send you a follow up email and the details about how you can pick up your order and make payment.</p>
 
             {pickUpOnlyOrder &&
                 <div>
                     {
-                        <p className="text-[12px] text-red-600 italic">Note: This order is only available for pick up because of these items:</p>}
+                        <p className="text-[12px] text-red-600 dark:text-danger italic">Note: This order is only available for pick up because of these items:</p>}
                     {Object.values(selectedSizeVariants).map((sizeVariant) => {
                         if (sizeVariant.pickupOnly) {
-                            return <p key={sizeVariant.id} className="text-[12px] text-red-600 italic mt-[2px]">{`- ${getVariantName(sizeVariant)}`}</p>
+                            return <p key={sizeVariant.id} className="text-[12px] text-red-600 dark:text-danger italic mt-[2px]">{`- ${getVariantName(sizeVariant)}`}</p>
                         }
                     })}
                 </div>
@@ -132,7 +132,7 @@ const CustomerDetailsForm = ({ item, items }: CustomerDetailsFormProps) => {
                                 id={field.id}
                                 {...register(field.id as keyof FormDataType)}
                                 placeholder={field.placeholder || `Enter any ${field.display}`}
-                                className="border-2 p-2 rounded focus:border-blue-500 h-[100px] md:h-[150px] focus:ring-0 focus:outline-none"
+                                className="border-2 p-2 rounded bg-paper focus:border-blue-500 h-[100px] md:h-[150px] focus:ring-0 focus:outline-none"
                             />
                         ) : (
                             <input
@@ -140,13 +140,13 @@ const CustomerDetailsForm = ({ item, items }: CustomerDetailsFormProps) => {
                                 id={field.id}
                                 {...register(field.id as keyof FormDataType)}
                                 placeholder={field.placeholder || `Enter your ${field.display}`}
-                                className="border-2 p-2 rounded focus:border-blue-500 focus:ring-0 focus:outline-none"
+                                className="border-2 p-2 rounded bg-paper focus:border-blue-500 focus:ring-0 focus:outline-none"
                             />
                         )}
 
                         {/* Error Messages */}
                         {errors[field.id as keyof FormDataType] && (
-                            <p className="text-sm text-red-500">
+                            <p className="text-sm text-red-500 dark:text-danger">
                                 {errors[field.id as keyof FormDataType]?.message}
                             </p>
                         )}
@@ -155,7 +155,7 @@ const CustomerDetailsForm = ({ item, items }: CustomerDetailsFormProps) => {
                         {field.disclaimer && (
                             <div>
                                 {field.disclaimer.map((disclaimerItem, index) => (
-                                    <p key={index} className="text-sm text-red-500">
+                                    <p key={index} className="text-sm text-red-500 dark:text-danger">
                                         {disclaimerItem}
                                     </p>
                                 ))}
@@ -166,10 +166,10 @@ const CustomerDetailsForm = ({ item, items }: CustomerDetailsFormProps) => {
             })}
             {
                 pickUpOnlyOrder &&
-                <p className="text-[14px] text-red-600 italic">Please note that this order is only available for pick up in North West Calgary.</p>
+                <p className="text-[14px] text-red-600 dark:text-danger italic">Please note that this order is only available for pick up in North West Calgary.</p>
             }
 
-            <button type="submit" className="bg-slate-700 text-white p-2 rounded hover:bg-slate-800 sm:block sm:mx-auto">
+            <button type="submit" className="bg-action text-paper p-2 rounded hover:bg-action-hover sm:block sm:mx-auto">
                 Submit Order
             </button>
         </form>

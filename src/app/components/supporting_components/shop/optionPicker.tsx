@@ -23,7 +23,7 @@ const OptionPicker = ({ title, options, selectedId, onSelect, highlightId, class
 
     return (
         <div role="group" aria-label={title} className={className}>
-            <p className="font-bold text-navy">{title}</p>
+            <p className="font-bold text-ink">{title}</p>
             <div className={`mt-3.5 md:mt-2.5 isolate grid gap-2.5 ${threeAcross ? "grid-cols-3" : "grid-cols-2"}`}>
                 {options.map(({ id, label, detail }) => {
                     const selected = id === selectedId;
@@ -33,14 +33,14 @@ const OptionPicker = ({ title, options, selectedId, onSelect, highlightId, class
                             type="button"
                             aria-pressed={selected}
                             onClick={() => onSelect(id)}
-                            className={`relative px-3 py-3 rounded-xl border-2 bg-sand text-left transition-colors duration-300 ${selected ? "z-10 border-transparent text-white" : "border-sand text-navy hover:border-navy"}`}
+                            className={`relative px-3 py-3 rounded-xl border-2 bg-sand text-left transition-colors duration-300 ${selected ? "z-10 border-transparent text-paper" : "border-sand text-ink hover:border-ink"}`}
                         >
                             {/* One highlight shared by all the boxes, so it slides to whichever is picked */}
                             {selected && (
                                 <motion.span
                                     layoutId={highlightId}
                                     layoutDependency={selectedId} // stays still unless this picker's choice changes
-                                    className="absolute -inset-0.5 rounded-xl bg-navy"
+                                    className="absolute -inset-0.5 rounded-xl bg-action"
                                     transition={{ type: "spring", stiffness: 350, damping: 32 }}
                                 />
                             )}

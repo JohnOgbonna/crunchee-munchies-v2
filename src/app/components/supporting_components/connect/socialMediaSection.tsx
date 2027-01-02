@@ -18,7 +18,7 @@ export default function SocialMediaSection() {
     return (
         <section className="px-5 pt-14 md:px-8 md:pt-20 max-w-[1200px] mx-auto">
             <Reveal y={24}>
-                <h2 className="font-extrabold tracking-tight text-navy text-3xl md:text-4xl">{header}</h2>
+                <h2 className="font-extrabold tracking-tight text-ink text-3xl md:text-4xl">{header}</h2>
                 <p className="mt-2 text-lg">{description}</p>
             </Reveal>
             <div className="mt-6 md:mt-8 grid md:grid-cols-2 gap-4 md:gap-5">
@@ -26,12 +26,12 @@ export default function SocialMediaSection() {
                     const { Icon, Feed } = networkParts[id];
                     return (
                         <Reveal key={id} y={40} order={index} className="min-w-0 p-4 md:p-6 rounded-2xl bg-sand">
-                            <div className="mb-4 flex items-center justify-between gap-3 text-navy">
+                            <div className="mb-4 flex items-center justify-between gap-3 text-ink">
                                 <h3 className="flex items-center gap-2.5 text-xl font-bold">
                                     <Icon size={24} aria-hidden="true" />
                                     {name}
                                 </h3>
-                                <a href={link} target="_blank" rel="noopener noreferrer" aria-label={`${followLabel} on ${name}`} className="px-5 py-2.5 rounded-full text-sm font-bold text-white bg-navy hover:bg-slate-700 transition-colors">
+                                <a href={link} target="_blank" rel="noopener noreferrer" aria-label={`${followLabel} on ${name}`} className="px-5 py-2.5 rounded-full text-sm font-bold text-paper bg-action hover:bg-action-hover transition-colors">
                                     {followLabel}
                                 </a>
                             </div>
