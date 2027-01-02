@@ -1,50 +1,47 @@
 'use client';
 
+import { FaInstagram, FaTiktok } from "react-icons/fa";
 import { connectContent, SocialNetworkId } from "@/app/data/connectContent";
-import InstagramIcon from "../icons/instagram";
-import TikTokIcon from "../icons/tikTok";
+import Reveal from "../reveal";
 import { InstagramIFrame } from "./instagramiFrame";
 import TikTokEmbed from "./tikTokiFrame";
-import { motion } from "framer-motion";
-import { slideIn } from "@/app/data/ui";
-import Link from "next/link";
 
 // The icon and embedded feed that go with each network in connectContent
-const networkParts: Record<SocialNetworkId, { Icon: typeof InstagramIcon; Feed: React.ComponentType }> = {
-    instagram: { Icon: InstagramIcon, Feed: InstagramIFrame },
-    tikTok: { Icon: TikTokIcon, Feed: TikTokEmbed },
+const networkParts: Record<SocialNetworkId, { Icon: typeof FaInstagram; Feed: React.ComponentType }> = {
+    instagram: { Icon: FaInstagram, Feed: InstagramIFrame },
+    tikTok: { Icon: FaTiktok, Feed: TikTokEmbed },
 };
 
 export default function SocialMediaSection() {
+    const { header, description, networks } = connectContent.socialMedia;
+
     return (
-        <section>
-            <motion.h2 className="text-2xl font-bold text-center mb-4 underline"
-                {...slideIn({ delay: 1, once: true })}
-            >
-                {connectContent.socialMedia.header}
-            </motion.h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {connectContent.socialMedia.networks.map((network) => {
-                    const { Icon, Feed } = networkParts[network.id];
-                    return <div
-                        key={network.id}
-                        className="p-4 border rounded-lg shadow-md flex flex-col items-center space-y-2"
-                    >
-                        <div className="flex items-center space-x-2">
-                            <Icon size={24} />
-                            <h3 className="text-lg font-semibold">{network.name}</h3>
-                        </div>
-                        <Link
-                            href={network.link}
-                            target="_blank"
-                            className="text-primary hover:underline text-blue-600 underline italic"
-                        >
-                            {network.description}
-                        </Link>
-                        <Feed />
-                    </div>;
+        <section className="px-5 pt-14 md:px-8 md:pt-20 max-w-[1200px] mx-auto">
+            <Reveal y={24}>
+                <h2 className="font-extrabold tracking-tight text-navy text-3xl md:text-4xl">{header}</h2>
+                <p className="mt-2 text-lg">{description}</p>
+            </Reveal>
+            <div className="mt-6 md:mt-8 grid md:grid-cols-2 gap-4 md:gap-5">
+                {networks.map(({ id, name, link, followLabel }, index) => {
+                    const { Icon, Feed } = networkParts[id];
+                    return (
+                        <Reveal key={id} y={40} order={index} className="min-w-0 p-4 md:p-6 rounded-2xl bg-sand">
+                            <div className="mb-4 flex items-center justify-between gap-3 text-navy">
+                                <h3 className="flex items-center gap-2.5 text-xl font-bold">
+                                    <Icon size={24} aria-hidden="true" />
+                                    {name}
+                                </h3>
+                                <a href={link} target="_blank" rel="noopener noreferrer" aria-label={`${followLabel} on ${name}`} className="px-5 py-2.5 rounded-full text-sm font-bold text-white bg-navy hover:bg-slate-700 transition-colors">
+                                    {followLabel}
+                                </a>
+                            </div>
+                            <div className="h-[420px] rounded-xl overflow-y-auto overflow-x-hidden bg-white">
+                                <Feed />
+                            </div>
+                        </Reveal>
+                    );
                 })}
             </div>
         </section>
-    )
+    );
 }

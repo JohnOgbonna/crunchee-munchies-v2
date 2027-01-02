@@ -1,20 +1,3 @@
-export const delayedFadeInAnimationVariants = {
-    initial: {
-        opacity: 0,
-        y: 100,
-    },
-    animate: (index: number) => ({
-        opacity: 1,
-        y: 0,
-        transition: {
-            delay: .3 + (0.05 * index),
-            duration: .7,
-            type: "spring",
-            stiffness: 90
-        }
-    })
-}
-
 interface SlideInOptions {
     x?: number; // where it starts: negative is from the left, positive from the right
     delay?: number;

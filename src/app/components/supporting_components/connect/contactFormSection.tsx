@@ -1,183 +1,128 @@
 'use client';
 
-import { set, useForm } from "react-hook-form";
-import { toast, Toaster } from "sonner";
-import { connectContent } from "@/app/data/connectContent";
-import { ConnectFormFields, formData } from "@/app/data/contactFormFields";
+import { useEffect, useRef, useState } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { FaEnvelope } from "react-icons/fa";
 import { sendMessage } from "@/app/actions/sendMessage";
-import { BaseSyntheticEvent, useState } from "react";
-import Confirmation from "../confirmation";
-import SuspenseLoader from "../suspenseLoader";
+import { connectContent } from "@/app/data/connectContent";
+import { ConnectFormFields, contactSchema, formData } from "@/app/data/contactFormFields";
+import { siteInfo } from "@/app/data/siteInfo";
+import Reveal from "../reveal";
 
-const commonFieldStyles = `focus:outline-none focus:ring-none focus:border-2 focus:border-blue-500`;
+const { contactForm, email } = connectContent;
+const inputStyle = "mt-1.5 w-full px-4 py-3 rounded-xl border-2 border-navy/15 bg-white text-base text-navy outline-none focus:border-navy aria-[invalid=true]:border-red-700 transition-colors";
 
 export default function ContactFormSection() {
+    const [sentTo, setSentTo] = useState<formData | null>(null);
+    const [sendError, setSendError] = useState("");
+    const thanksRef = useRef<HTMLHeadingElement>(null);
     const {
         register,
         handleSubmit,
         watch,
-        formState: { errors },
-        reset
-    } = useForm();
+        reset,
+        formState: { errors, isSubmitting },
+    } = useForm<formData>({
+        resolver: zodResolver(contactSchema),
+        defaultValues: { firstName: "", lastName: "", email: "", phone: "", message: "", preferedResponseType: "email" },
+    });
+    const wantsCall = watch("preferedResponseType") === "phone";
 
-    const preferredContact = watch("preferedResponseType"); // Watch radio selection
-    const [messageSubmitted, setMessageSubmitted] = useState(false);
-    const [customerData, setCustomerData] = useState<{ name: string, email: string }>({ name: '', email: '' });
-    const [isLoading, setIsLoading] = useState(false);
+    useEffect(() => {
+        if (sentTo) thanksRef.current?.focus();
+    }, [sentTo]);
 
-
-    const handleSummaryClose = () => {
-        setMessageSubmitted(false);
-        setCustomerData({ name: '', email: '' });
-    }
-
-    const onSubmit = async (data: Record<string, string>, e?: BaseSyntheticEvent) => {
-        e?.preventDefault();
-        setIsLoading(true);
-        const formData: formData = {
-            message: data.message,
-            preferedResponseType: data.preferedResponseType as formData["preferedResponseType"], // Directly use the selected value
-            firstName: data.firstName,
-            email: data.email,
-            lastName: data.lastName || undefined,
-            phone: data.phone || undefined, // Ensure phone is only included when provided
-        };
+    const onSubmit = async (data: formData) => {
+        setSendError("");
         try {
-            const response = await sendMessage(formData);
-    
-            if (!response) {
-                throw new Error("No response from server");
-            }
-    
-            if (response.error) {
-                toast.error(response.error.toString());
-            } else if (response.message) {
-                setMessageSubmitted(true);
-                setCustomerData({ name: formData.firstName, email: formData.email });
-                reset();
-            } else {
-                throw new Error("Unexpected response format.");
-            }
+            const response = await sendMessage(data);
+            if (response.error) return setSendError(response.error);
+            // The email service confirms with a message, so without one it may not have been sent
+            if (!response.message) return setSendError(contactForm.failedMessage);
+            setSentTo(data);
+            reset();
         } catch (error) {
             console.error("Message submission error:", error);
-            toast.error("Failed to send message. Please try again.");
-        } finally{
-            setIsLoading(false);
+            setSendError(contactForm.failedMessage);
         }
     };
 
     return (
-        <section className="max-w-[800px] mx-auto pb-11" id = "contact_message">
-            <Toaster richColors position="top-center" closeButton={true} />
-            <SuspenseLoader isLoading={isLoading} type = "message" />    
-           { messageSubmitted && customerData.name && <Confirmation type="message" customerData={{ name: "", email: "" }} handleClose={handleSummaryClose} />}
-            <h2 className="text-2xl font-bold text-center mb-4 underline">
-                {connectContent.contactForm.header}
-            </h2>
-            <p className="text-center mb-4">{connectContent.contactForm.description}</p>
+        <section id="contact_message" className="px-5 pt-10 md:px-8 md:pt-16 max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-[2fr_3fr] items-start gap-8 md:gap-10 lg:gap-16">
+            <Reveal y={24}>
+                <h2 className="font-extrabold tracking-tight text-navy text-3xl md:text-4xl">{contactForm.header}</h2>
+                <p className="mt-3 text-lg leading-relaxed">{contactForm.description}</p>
+                <div className="mt-6 pt-6 border-t border-navy/15">
+                    <p className="font-bold text-navy">{email.header}</p>
+                    <a href={`mailto:${siteInfo.email}`} className="mt-1 py-1 inline-flex items-center gap-2.5 max-w-full font-semibold text-toast underline underline-offset-4 hover:text-navy transition-colors">
+                        <FaEnvelope className="flex-none" aria-hidden="true" />
+                        <span className="min-w-0 break-words">{siteInfo.email}</span>
+                    </a>
+                </div>
+            </Reveal>
 
-            <form
-                onSubmit={handleSubmit(onSubmit)}
-                className="gap-y-4 flex flex-col items-center md:flex-row md:flex-wrap md:justify-center md:gap-x-2 lg:gap-x-4"
-            >
-                {Object.values(ConnectFormFields).map((field) => (
-                    <div
-                        key={field.id}
-                        className={`flex flex-col w-full sm:max-w-[450px] ${field.inputType !== "textarea" ? "md:w-[45%]" : "md:max-w-[600px]"
-                            }`}
-                    >
-                        <label className="font-medium" htmlFor={field.id}>
-                            {field.display}
-                        </label>
-
-                        {field.inputType === "radio" ? (
-                            <div className="flex gap-4">
-                                {field.listOptions &&
-                                    Object.values(field.listOptions).map((option) => (
-                                        <label key={option.id} className="flex items-center space-x-2">
-                                            <input
-                                                type="radio"
-                                                {...register(field.id, { required: "Please select a contact method" })}
-                                                id={option.id}
-                                                value={option.value}
-                                                defaultChecked={option.checkedByDefault}
-                                            />
-                                            <span>{option.display}</span>
-                                        </label>
-                                    ))}
-                            </div>
-                        ) : field.inputType === "textarea" ? (
-                            <textarea
-                                id={field.id}
-                                {...register(field.id, {
-                                    required: field.required ? "This field is required" : false,
-                                    minLength: { value: 3, message: "Minimum 3 characters required" },
-                                    maxLength: { value: 500, message: "Maximum 500 characters" },
-                                })}
-                                className={`p-2 border rounded-md ${commonFieldStyles} h-[100px]`}
-                            />
-                        ) : (
-                            <input
-                                type={field.inputType}
-                                id={field.id}
-                                {...register(field.id, {
-                                    required: field.required ? "This field is required" : false,
-                                    minLength:
-                                        field.inputType === "text"
-                                            ? { value: 3, message: "Minimum 3 characters required" }
-                                            : undefined,
-                                    pattern:
-                                        field.inputType === "email"
-                                            ? {
-                                                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                                                message: "Invalid email format",
-                                            }
-                                            : field.inputType === "tel"
-                                                ? {
-                                                    value: /^\+?[0-9]{10,14}$/,
-                                                    message: "Invalid phone number format",
-                                                }
-                                                : undefined,
-                                })}
-                                className={`p-2 border rounded-md ${commonFieldStyles}`}
-                            />
-                        )}
-
-                        {errors[field.id] && (
-                            <p className="text-red-500 text-sm mt-1">{errors[field.id]?.message?.toString()}</p>
-                        )}
+            <Reveal y={40} order={1} className="p-5 md:p-8 rounded-2xl bg-sand">
+                {sentTo ? (
+                    <div className="py-10 text-center">
+                        <h3 ref={thanksRef} tabIndex={-1} className="text-2xl md:text-3xl font-extrabold tracking-tight text-navy outline-none">{contactForm.sentTitle(sentTo.firstName)}</h3>
+                        <p className="mt-3 text-lg leading-relaxed break-words">
+                            {contactForm.sentMessage(sentTo.preferedResponseType === "phone" ? sentTo.phone! : sentTo.email)}
+                        </p>
+                        <button type="button" onClick={() => setSentTo(null)} className="mt-6 px-7 py-3.5 rounded-full font-bold text-white bg-navy hover:bg-slate-700 transition-colors">
+                            {contactForm.sendAnotherLabel}
+                        </button>
                     </div>
-                ))}
+                ) : (
+                    <form noValidate onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                        {Object.values(ConnectFormFields).map((field) => {
+                            const error = errors[field.id]?.message;
+                            const errorId = `${field.id}-error`;
+                            const required = field.required || (field.id === "phone" && wantsCall);
+                            const fullWidth = field.inputType === "textarea" || field.inputType === "radio";
+                            const shared = { ...register(field.id), "aria-invalid": !!error, "aria-describedby": error ? errorId : undefined };
+                            const errorMessage = error && <p id={errorId} role="alert" className="mt-1.5 text-sm font-semibold text-red-700">{error}</p>;
 
-                {/* Phone Required if Preferred Contact is Phone */}
-                {preferredContact === "phoneOption" && (
-                    <div className="w-full sm:max-w-[450px]">
-                        <label className="font-medium" htmlFor="phone">Phone Number</label>
-                        <input
-                            type="tel"
-                            id="phone"
-                            {...register("phone", {
-                                required: "Phone number is required if you prefer phone contact.",
-                                pattern: {
-                                    value: /^\+?[0-9]{10,14}$/,
-                                    message: "Invalid phone number format",
-                                },
-                            })}
-                            className={`p-2 border rounded-md ${commonFieldStyles} w-full`}
-                        />
-                        {errors.phone?.message && (
-                            <p className="text-red-500 text-sm mt-1">{errors.phone.message.toString()}</p>
-                        )}
-                    </div>
+                            if (field.listOptions) return (
+                                <fieldset key={field.id} className="min-w-0 lg:col-span-2">
+                                    <legend className="font-bold text-navy">{field.display}</legend>
+                                    <div className="mt-2 grid grid-cols-2 gap-2.5">
+                                        {Object.values(field.listOptions).map((option) => (
+                                            <label key={option.id} className="cursor-pointer">
+                                                <input type="radio" value={option.value} {...register(field.id)} className="peer sr-only" />
+                                                <span className="block px-4 py-3 rounded-xl border-2 border-navy/15 bg-white font-bold text-center text-navy transition-colors hover:border-navy peer-checked:bg-navy peer-checked:border-navy peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-toast peer-focus-visible:ring-offset-2">
+                                                    {option.display}
+                                                </span>
+                                            </label>
+                                        ))}
+                                    </div>
+                                    {errorMessage}
+                                </fieldset>
+                            );
+
+                            return (
+                                <div key={field.id} className={fullWidth ? "lg:col-span-2" : ""}>
+                                    <label htmlFor={field.id} className="font-bold text-navy">
+                                        {field.display}
+                                        {!required && <span className="font-normal text-slate-700"> {contactForm.optionalLabel}</span>}
+                                    </label>
+                                    {field.inputType === "textarea"
+                                        ? <textarea id={field.id} rows={5} className={`${inputStyle} block resize-y`} {...shared} />
+                                        : <input id={field.id} type={field.inputType} autoComplete={field.autoComplete} className={inputStyle} {...shared} />}
+                                    {errorMessage}
+                                </div>
+                            );
+                        })}
+
+                        <div className="lg:col-span-2">
+                            {sendError && <p role="alert" className="mb-3 font-semibold text-red-700">{sendError}</p>}
+                            <button type="submit" disabled={isSubmitting} className="w-full px-7 py-4 rounded-full text-lg font-bold text-white bg-navy hover:bg-slate-700 disabled:opacity-60 transition-colors">
+                                {isSubmitting ? contactForm.sendingLabel : contactForm.sendLabel}
+                            </button>
+                        </div>
+                    </form>
                 )}
-
-                <button
-                    type="submit"
-                    className="bg-primary py-2 px-4 rounded-md text-white bg-slate-700 hover:bg-slate-800"
-                >
-                    Send Message
-                </button>
-            </form>
+            </Reveal>
         </section>
     );
 }
